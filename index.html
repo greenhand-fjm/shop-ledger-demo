@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>小店集 · 商家与顾客演示</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#134937"><title>小店集 · 商家与顾客演示</title><style>
 page,body{margin:0;background:#f6f6f2;color:#202f29;font-family:Arial,sans-serif}
 .wrap{padding:16.0px 15.0px 110.0px;font-size:14.0px;line-height:1.45;word-break:break-all}
 .row,.tabs,.grid{display:flex;align-items:center;justify-content:space-between}
@@ -114,16 +114,48 @@ nav{gap:0}nav button+button{margin-left:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-</style><div id="signal" role="status" hidden></div><div style="text-align:center;padding:9px;color:#155547">离线样店 · 仅供演示 · 数据不跨设备同步</div><nav hidden><button>微信支付</button><button>支付宝</button></nav><main><div class="wrap">
-<div class="row head"><div class="brand">小店集</div><div class="badge">本机演示 · 不扣款</div></div>
-<div class="h1 section">选择经营模式</div>
-<div class="notice">当前预览未启动交互。请用 Safari 或其他浏览器打开聊天中的体验链接。若已在浏览器中，请允许 JavaScript 后刷新。</div>
-<div class="hero"><div class="mark">01 / SINGLE</div><div class="headline">单商户</div>管理一家店铺的商品、售价与经营账本</div>
-<div class="card"><div class="mark">02 / MULTI</div><div class="h2">多商户</div>切换不同店铺，各店独立记账</div>
-<div class="section h2">商品示例 · 半岛咖啡</div>
-<div class="row card"><div>☕　海盐拿铁</div><div>¥26.00</div></div>
-<div class="row card"><div>🥐　黄油可颂</div><div>¥16.00</div></div>
-</div></main>
+body{background:#f5f6f1;color:#18332b;font-size:15px}
+[hidden]{display:none!important}
+.wrap{padding-top:14px;word-break:normal}
+.head{gap:8px}.brand{font-size:18px;letter-spacing:1px}.badge{color:#745018;font-size:12px}
+.store{margin:22px 0 14px}.h1{font-size:clamp(22px,5vw,30px)}.muted,.small{font-size:13px;color:#53665d}
+button{font-family:inherit;font-weight:inherit;line-height:1.4;min-width:0;cursor:pointer;border:none;background:none;padding:7px 11px;color:inherit;overflow-wrap:anywhere}
+button:disabled{cursor:default;opacity:.55;transform:none}
+.tab{color:#40574d}.tab.on{color:#104930;font-weight:700}
+.btn,.back,.tile,.choose{width:100%;line-height:1.45;padding:13px 8px;min-height:48px}
+.btn{margin-top:14px}.back{margin-top:5px}.tile,.choose{text-align:left;display:block;padding:16px}
+.hero{background:linear-gradient(115deg,#103f35,#207359);padding:19px 20px;border-radius:20px;color:#ebfff3;position:relative}
+.hero .mark{font-size:11px;letter-spacing:2px}.hero .headline{font-size:24px}
+.hero .leaf{position:absolute;right:12px;top:2px;width:105px;height:105px;opacity:.85}
+.hero .copy{max-width:calc(100% - 86px)}.hero .muted{color:#d1efdf}
+.section{margin:16px 0 8px}.search{margin:6px 0 12px;background:white;border:1px solid #d7e4d9;height:46px}
+.card{box-shadow:0 1px 0 #153b260a;border:1px solid #e4eae3;margin:10px 0;padding:14px}
+.pic{height:62px;width:62px;border-radius:14px;line-height:62px;font-size:32px;margin-right:12px}
+img.pic{height:62px}.product:nth-child(3n) .pic{background:#e8f1ea}
+.price{margin:3px 0}.grow{padding-right:6px}.plus,.minus{padding:0;border-radius:15px}.num{font-size:16px}
+.bar{gap:8px;max-width:530px}.bar .small{color:#cee0d5}.buy{padding:11px 15px;color:#123c27;flex-shrink:0}
+.row{gap:5px}.row>*{min-width:0}.soft,.mini{flex-shrink:0}.red{color:#ac3025}
+input{border:1px solid #dee6e0;height:46px}.emoji{padding:4px;line-height:1.3}
+#feedback{position:fixed;z-index:20;bottom:calc(102px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:91%;padding:13px 18px;border-radius:14px;background:#173d34;color:white;box-shadow:0 4px 24px #14282129;pointer-events:none}
+.pill{border-radius:12px;background:#e9f4ec;color:#12533f;padding:4px 9px;font-weight:600;font-size:13px}
+.switch{display:flex;gap:6px;margin:14px 0}.switch button{flex:1;border-radius:12px;border:1px solid #dde7df;background:white}.switch button.on{background:#dff4da;border-color:#307157}
+.artLabel{font-size:12px;letter-spacing:1px;color:#527363}
+.mark{color:inherit}.hero .mark{color:#d7f595}
+.note{margin:14px 0;color:#52695e;font-size:13px}
+@media(max-width:380px){.card{padding:10px}.product .card{gap:2px;flex-wrap:nowrap}.pic,img.pic{width:43px;height:46px;line-height:46px;margin-right:5px;font-size:25px}.product .grow{min-width:0!important}.num{flex-basis:21px}.hero .leaf{width:82px}.hero .copy{max-width:calc(100% - 64px)}.tab{padding:4px}.actions button{padding:6px}.bar{padding:10px}.buy{padding:10px}.row.section{flex-wrap:wrap}.tile{padding:13px 10px}}
+@media(min-width:740px) and (min-height:520px){.bar{max-width:864px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.product .card{margin:6px 0}.panel.wide{max-width:none}.hero{padding:24px}.hero .leaf{right:30px;top:8px;width:120px;height:120px}}
+.product>.card{padding:12px}.product .row{flex-wrap:nowrap}.product .actions{flex-wrap:wrap}
+.product .row>.pic{flex-shrink:0}.product .row>.row{flex-shrink:0}.product .grow{min-width:0!important}
+.bar .small{font-size:13px}button.small{color:white}.bar .buy{color:#123c27}
+.card.choose{color:#124733}.grid button{line-height:1.2}
+.card .btn,.btn{color:white}.dashboard .tile{font-size:15px;font-weight:650}
+.panel>.card>p{overflow-wrap:anywhere}.row.actions>button{min-height:44px}
+@media(max-width:380px){.product>.card{padding:10px}.product .row{gap:2px}.product .grow{padding-right:1px}.product .muted{font-size:12px}}
+</style>
+<main><p>正在打开小店集。若页面长时间未更新，请使用支持 JavaScript 的浏览器。</p></main>
+<div id="feedback" role="status" aria-live="polite" hidden></div>
+<input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="restore" accept=".json,application/json" hidden>
 <script>
 function amount(s){
  const t=String(s).trim()
@@ -169,7 +201,7 @@ function record(e){
  const step=e.step||0
  return {parts:e.detail.map(x=>({id:x.id,name:x.name,n:x.n})),partial:!!e.partial,id:e.id,value:money(e.gross),refunded:!!e.refunded,summary:e.detail.map(x=>x.name+' × '+x.n).join('、'),
   stage:e.refunded?'已退款':stages[step],next:['接单','标记可取','确认已取',''][step],step,
-  stamp:e.at.slice(0,16).replace('T',' ')+' UTC'}
+  stamp:new Date(e.at).toLocaleString('zh-CN',{hour12:false})}
 }
 function report(entries){
  let gross=0,cost=0,fee=0,missing=0
@@ -184,602 +216,379 @@ function report(entries){
 function seed(id,name,names){
  return {id,name,rev:0,items:names.map(([name,cents,i],k)=>({id:'p'+k,name,cents,stock:[12,8,5,3][k],unit:Math.round(cents*0.45),icon:icons[i],live:true})),cart:{},orders:[]}
 }
-function create(provider,store,api){
- const key='standalone-v5-'+provider
- let db,shop,seq=0,timer
- const cloud=!!api?.cloud
- const extra={outLabel:'',outDay:'',outValue:'',outId:'',low:0,version:0,shareURL:'',refundParts:[],returnId:'',returnCount:'',cloud,staff:false,access:'',team:{members:[],audit:[],snapshots:[]},card:'',rescue:'',pin:'',picture:'',photoUrl:'',staffName:'',rate:'',loss:false,alert:'',pinInput:'',verifyId:'',confirm:''}
- const photoUrl=v=>v?(api?api.url:'')+v:''
- const cache=key+(api?api.url:'')
- const randomReceipt=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():[1,2,3,4].map(()=>Math.random().toString(36).slice(2)).join('')
-
- const uid=()=> 'p'+Date.now()+'x'+(++seq)
- return {
-  data:{...extra,stock:'',opened:true,mode:"",unit:"",stats:{records:[],pending:[]},refundId:"",provider,icons,screen:'shop',rows:[],shops:[],ordersList:[],busy:false,msg:'',owner:true,online:!!api,name:'',sid:'',code:'',qty:0,total:'0.00',active:0,title:'',cost:'',icon:'📦',editId:'',result:'',orderNo:''},
-  onShow(){
-   this.onHide()
-   if(cloud)timer=setInterval(()=>this.poll(),15000)
-  },
-  onHide(){clearInterval(timer)},
-  onUnload(){this.onHide()},
-  async poll(){
-   const d=this.data,s=shop
-   if(!cloud||!s||d.busy||!['shop','admin','orders','queue'].includes(d.screen))return
-   try{
-    if(s.token&&['admin','queue'].includes(d.screen)){
-     const info=await api.call('GET','/'+s.id+'/report',undefined,s.token)
-     if(s!==shop||d.busy||!['admin','queue'].includes(d.screen))return
-     const count=info.pending.filter(o=>!o.step).length
-     const alert=count?'有 '+count+' 笔新订单待接单':''
-     if(alert!==d.alert||d.screen==='queue'&&JSON.stringify(info.pending)!==JSON.stringify(d.stats.pending))this.setData({alert,stats:info})
-    }else if(['shop','orders'].includes(d.screen)&&s.orders.some(o=>stages.slice(0,3).includes(o.stage))){
-     const updates=await this.track()
-     if(s===shop&&!d.busy&&['shop','orders'].includes(d.screen)&&updates)this.draw(d.screen,s.orders.some(x=>x.stage==='待取货')?'商品已备好，请凭取货码到店领取':'订单状态已更新')
-    }
-   }catch(e){if(s===shop&&!d.busy&&['admin','queue'].includes(d.screen))this.setData({alert:'同步失败，请刷新或重新登录'})}
-  },
-  async track(){
-   const ids=shop.orders.filter(x=>x.result==='模拟支付成功').map(x=>x.id)
-   const s=shop
-   let changed=false
-   if(api&&ids.length){
-    const receipts={}
-    for(const o of s.orders)receipts[o.id]=o.receipt
-    const result=await api.call('POST','/'+s.id+'/tracking',{ids,receipts})
-    for(const o of s.orders)if(result.states[o.id]&&(o.stage!==result.states[o.id]||(o.refundText||'')!==(result.refunds?.[o.id]||''))){changed=true;o.stage=result.states[o.id];o.refundText=result.refunds?.[o.id]||''}
+const $=s=>document.querySelector(s), main=$('main')
+const key='shop-ledger-demo:v6', methods=['微信支付','支付宝']
+const esc=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+const clone=x=>JSON.parse(JSON.stringify(x))
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2)
+const date=()=>new Date().toISOString()
+function today(){let d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function check(ok,msg='备份格式或数据不正确'){if(!ok)throw Error(msg)}
+function validDay(d){return /^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d}
+function valid(db){
+ const int=(n,max=99999999)=>Number.isSafeInteger(n)&&n>=0&&n<=max
+ const list=(xs,n=10000)=>Array.isArray(xs)&&xs.length<=n
+ const named=(x,n)=>typeof x==='string'&&x.trim()&&x.length<=n
+ const unique=xs=>xs.every(x=>/^[a-z0-9_-]{1,100}$/i.test(x.id)&&typeof x.id==='string')&&new Set(xs.map(x=>x.id)).size===xs.length
+ const item=p=>named(p.name,24)&&icons.includes(p.icon)&&int(p.cents,9999999)&&p.cents>0&&(p.unit==null||int(p.unit,9999999))&&(p.stock==null||int(p.stock))&&typeof p.live==='boolean'&&(!p.picture||(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.picture)&&p.picture.length<110000))
+ check(db.version===6&&list(db.list,100)&&db.list.length&&unique(db.list)&&['single','multi'].includes(db.mode)&&db.list.some(s=>s.id===db.current))
+ for(const s of db.list){
+  check(named(s.name,32)&&list(s.items,100)&&unique(s.items)&&s.items.every(item)&&s.cart&&typeof s.cart==='object'&&!Array.isArray(s.cart))
+  check(Object.entries(s.cart).every(([id,n])=>int(n,99)&&s.items.some(p=>p.id===id&&p.live&&(p.stock==null||p.stock>=n))))
+  check(list(s.orders)&&unique(s.orders)&&list(s.entries)&&unique(s.entries)&&list(s.expenses)&&unique(s.expenses))
+  for(const e of s.entries){
+   check(list(e.detail,100)&&e.detail.length&&unique(e.detail)&&e.detail.every(p=>item(p)&&int(p.n,99)&&p.n)&&int(e.step??0,3)&&Number.isFinite(Date.parse(e.at)))
+   check(e.refunded==null||typeof e.refunded==='boolean')
+   check(e.method==null||methods.includes(e.method))
+   check(int(e.damaged??0,1e12)&&int(e.returned??0,1e12))
+   check(e.original==null||named(e.original,5000))
+   check(e.step==null||int(e.step,3))
+   if(e.refunds!=null){
+    check(list(e.refunds)&&e.refunds.every(r=>named(r.summary,5000)&&int(r.cents,1e12)&&r.cents&&typeof r.loss==='boolean'&&Number.isFinite(Date.parse(r.at))))
+    check(e.refunds.reduce((a,r)=>a+r.cents,0)===e.returned)
    }
-   return changed
-  },
-  async upload(data){
-   if(this.data.screen!=='edit')return
-   return this.run(async()=>{
-    const r=await api.call('POST','/'+shop.id+'/photo',{data},shop.token)
-    this.setData({busy:false,picture:r.picture,photoUrl:photoUrl(r.picture),msg:'图片已上传，保存后生效'})
-   })
-  },
-  onLoad(options={}){
-   try{db=store.read(key+(api?api.url:''))}catch(e){}
-   if(!db||!db.list)db={list:api?[]:[
-    seed('101','半岛咖啡',[['海盐拿铁',2600,0],['黄油可颂',1600,1],['抹茶牛乳',2200,2],['巴斯克蛋糕',3200,3]]),
-    seed('102','晨光果铺',[['奶油草莓 · 盒',2990,5],['脆甜苹果 · 斤',890,6]])]}
-   shop=db.list.find(s=>s.id===db.current)||db.list[0]
-   if(cloud&&/^[A-F0-9]{8}$/.test(options.store||'')){
-    const code=options.store
-    this.setData({mode:db.mode||'multi',code,screen:'stores'})
-    return this.run(async()=>{
-     const s=await api.call('GET','/'+code)
-     if(!db.mode)db.mode='multi'
-     shop=db.list.find(x=>x.id===s.id)
-     if(!shop){shop=Object.assign({cart:{},orders:[]},s);db.list.unshift(shop)}
-     if(!shop.token)Object.assign(shop,s)
-     else await this.sync()
-     this.draw('shop')
-    })
-   }
-   if(!db.mode)return this.go('mode')
-   this.setData({mode:db.mode})
-   if(!shop)return this.go('stores')
-   this.draw('shop');if(api)this.refresh()
-  },
-  scroll(screen){
-   if(this.data.screen===screen)return
-   if(typeof wx!=='undefined'&&wx.pageScrollTo)wx.pageScrollTo({scrollTop:0,duration:0})
-   else if(typeof my!=='undefined'&&my.pageScrollTo)my.pageScrollTo({scrollTop:0,duration:0})
-  },
-  go(screen){if(!this.data.busy){this.scroll(screen);this.setData({screen,msg:''})}},
-  draw(screen,msg=''){
-   this.scroll(screen)
-   db.current=shop.id
-   for(const id of Object.keys(shop.cart))if(!shop.items.some(p=>p.id===id&&p.live))delete shop.cart[id]
-   for(const p of shop.items)if(p.stock!=null&&shop.cart[p.id]>p.stock)shop.cart[p.id]=p.stock
-   for(const order of shop.orders){
-    const e=(shop.entries||[]).find(x=>x.id===order.id)
-    if(e)order.stage=e.refunded?'已退款':stages[e.step||0]
-   }
-   try{store.write(key+(api?api.url:''),db)}catch(e){msg='保存失败，请检查本机存储空间'}
-   const summary=catalog(shop.items,shop.cart)
-   for(const r of summary.rows)r.photoUrl=photoUrl(r.picture)
-   this.setData(Object.assign(summary,{low:shop.items.filter(x=>x.live&&x.stock!=null&&x.stock<=3).length,shareURL:cloud?api.url+'/?sync=1&store='+shop.id:'',staff:shop.role==='staff',screen,msg,opened:shop.opened!==false,name:shop.name,sid:shop.id,owner:!api||!!shop.token,ordersList:shop.orders,shops:db.list.map(s=>({id:s.id,name:s.name})),busy:false}))
-  },
-  input(e){this.setData({[e.currentTarget.dataset.field]:e.detail.value,msg:''})},
-  warn(msg){this.setData({msg,busy:false})},
-  async run(fn){
-   if(this.data.busy)return
-   this.setData({busy:true,msg:''})
-   try{await fn()}catch(e){this.warn(e.message||'连接失败，请重试')}
-  },
-  async sync(){
-   let remote
-   try{remote=await api.call('GET','/'+shop.id,undefined,shop.token)}
-   catch(err){
-    if(cloud&&['登录已失效，请重新进入','找不到门店'].includes(err.message)){
-     delete shop.token;shop.role='guest';shop.items=[];shop.rev=0
-     this.setData({stats:{records:[],pending:[]},team:{members:[],audit:[],snapshots:[]},card:'',rescue:''})
-     this.draw('stores',err.message)
-    }
-    throw err
-   }
-   if(remote.rev===shop.rev&&remote.role===shop.role)return false
-   Object.assign(shop,remote);return true
-  },
-  refresh(){return this.run(async()=>{
-   const changed=api&&await this.sync()
-   this.draw('shop',changed?'商品已更新，请核对购物车':'已是最新商品')
-  })},
-  async change(items,opened=shop.opened!==false){
-   if(api){
-    try{Object.assign(shop,await api.call('PUT','/'+shop.id,{rev:shop.rev,items,opened},shop.token))}
-    catch(e){if(e.message==='版本已更新'){await this.sync();this.draw('admin','其他设备已修改，请重新编辑');return}throw e}
-   }else {shop.items=items;shop.opened=opened}
-   this.draw('admin','已保存')
-  },
-  tap(e){
-   const {act,id}=e.currentTarget.dataset
-   if(this.data.busy)return
-   const p=shop&&shop.items.find(x=>x.id===id)
-   const d=this.data
-   switch(act){
-    case 'privacy':return this.go('privacy')
-    case 'storesBack':return this.go(shop?'shop':'mode')
-    case 'login':return this.run(async()=>{
-     const code=d.code.trim().toUpperCase(),access=d.access.trim()
-     if(!/^[A-F0-9]{8}$/.test(code)||!/^[0-9a-f]{32}$/.test(access))throw Error('请核对店铺码与 32 位登录码')
-     if(shop&&d.mode==='single'&&shop.id!==code)throw Error('请先切换至多商户模式')
-     const r=await api.call('POST','/'+code+'/login',{},access)
-     const {token,rescue,...data}=r
-     shop=db.list.find(x=>x.id===code)
-     if(!shop){shop={cart:{},orders:[]};db.list.unshift(shop)}
-     Object.assign(shop,data,{token:token||access})
-     this.setData({access:'',card:token||'',rescue:rescue||'',alert:'',stats:{pending:[],records:[]}})
-     this.draw(token?'card':'admin')
-    })
-    case 'exit':case 'erase':return this.run(async()=>{
-     if(act==='erase')await api.call('POST','/'+shop.id+'/erase',{confirm:d.confirm.trim()},shop.token)
-     db.list=db.list.filter(x=>x!==shop)
-     db.current=''
-     shop=null
-     store.write(cache,db)
-     this.setData({...extra,screen:'stores',busy:false,sid:'',owner:false,rows:[],ordersList:[],shops:db.list.map(x=>({name:x.name,id:x.id})),code:'',title:'',msg:'已从此设备移除门店'})
-    })
-    case 'mode':return this.go('mode')
-    case 'single':case 'multi':
-     db.mode=act
-     this.setData({mode:act,title:'',code:''})
-     if(shop){this.draw('shop');if(api)return this.refresh();return}
-     try{store.write(key+(api?api.url:''),db)}catch(e){}
-     return this.go('stores')
-    case 'stores':this.setData({title:'',code:'',access:'',alert:'',card:'',rescue:'',stats:{pending:[],records:[]}});return this.go('stores')
-    case 'pick':shop=db.list.find(x=>x.id===id);this.draw('shop');if(api)return this.refresh();return
-    case 'newstore':case 'join':return this.run(async()=>{
-     if(shop&&d.mode==='single')throw Error('请先切换至多商户模式')
-     let s
-     if(act==='join'){
-      const code=d.code.trim().toUpperCase()
-      if(!/^[A-Z0-9]{8}$/.test(code))throw Error('请输入 8 位店铺码')
-      s=await api.call('GET','/'+code)
-     }else{
-      const name=d.title.trim()
-      if(!name||name.length>18)throw Error('请输入 1 至 18 个字符的店名')
-      s=api?await api.call('POST','',{name}):seed(String(Date.now()),name,[])
-     }
-     if(s.rescue){
-      this.setData({card:s.token,rescue:s.rescue})
-      delete s.rescue
-     }
-     shop=db.list.find(x=>x.id===s.id)
-     if(!shop){shop=Object.assign({cart:{},orders:[]},s);db.list.unshift(shop)}
-     else if(!shop.token)Object.assign(shop,s)
-     this.draw(act==='join'?'shop':cloud?'card':'admin')
-    })
-    case 'refresh':return this.refresh()
-    case 'cancelSale':return this.run(async()=>{
-     const order=shop.orders.find(o=>o.id===id)
-     await api.call('POST','/'+shop.id+'/cancel',{id,receipt:order.receipt})
-     await this.track();await this.sync();this.draw('orders','订单已取消，已退回模拟金额')
-    })
-    case 'orders':return this.run(async()=>{
-     await this.track()
-     this.draw('orders')
-    })
-    case 'shop':case 'admin':if(act!=='admin'||d.owner){this.setData({card:'',rescue:'',pinInput:''});this.go(act);if(act==='admin')this.poll()}return
-    case 'plus':case 'minus':
-     if(!p||!p.live)return
-     if(act==='plus'&&shop.opened===false)return this.warn('暂停营业中')
-     if(act==='plus'&&p.stock!=null&&(shop.cart[id]||0)>=p.stock)return this.warn('已达到剩余库存')
-     shop.cart[id]=Math.max(0,Math.min(99,(shop.cart[id]||0)+(act==='plus'?1:-1)))
-     try{store.write(key+(api?api.url:''),db)}catch(e){return this.draw(d.screen)}
-     const summary=catalog(shop.items,shop.cart)
-     for(const row of summary.rows)row.photoUrl=photoUrl(row.picture)
-     const index=summary.rows.findIndex(x=>x.id===id)
-     if(typeof wx!=='undefined'||typeof my!=='undefined'){
-      return this.setData({['rows['+index+']']:summary.rows[index],total:summary.total,qty:summary.qty,msg:''})
-     }
-     return this.setData(Object.assign(summary,{msg:''}))
-    case 'clear':shop.cart={};return this.draw('shop')
-    case 'checkout':case 'pay':
-     if(!d.qty)return this.warn('请先选择商品')
-     if(!d.opened)return this.warn('暂停营业中')
-     return this.run(async()=>{
-      if(api&&await this.sync())return this.draw('shop','商品或价格有变化，请重新确认')
-      if(act==='checkout')return this.draw('checkout')
-      this.setData({receipt:randomReceipt(),pin:'',orderNo:'D'+Date.now()+Math.random().toString(36).slice(2,12)})
-      this.draw('confirm')
-     })
-    case 'paid':case 'fail':case 'cancel':
-     if(d.screen!=='confirm'||!d.qty)return
-     return this.run(async()=>{
-      if(shop.opened===false)return this.draw('shop','暂停营业中')
-      const result={paid:'模拟支付成功',fail:'模拟支付失败',cancel:'已取消支付'}[act]
-      const orderNo=d.orderNo
-      if(act==='paid'){
-       const lines=d.rows.filter(x=>x.n).map(({id,n})=>({id,n}))
-       if(api){
-        try{const paid=await api.call('POST','/'+shop.id+'/sale',{id:orderNo,rev:shop.rev,lines,receipt:d.receipt});this.setData({pin:paid.pin||''})}
-        catch(e){
-         if(e.message==='版本已更新'){await this.sync();return this.draw('shop','商品、库存或营业状态已变化，请重新确认')}
-         throw e
-        }
-        try{await this.sync()}catch(e){/* 下次刷新时同步 */}
-       }
-       else{
-        if(!shop.entries)shop.entries=[]
-        const entry=sale(shop.items,lines,orderNo)
-        adjustStock(shop,entry.detail,-1)
-        shop.entries.unshift(entry)
-       }
-      }
-      shop.orders.unshift({pin:d.pin,receipt:d.receipt,id:orderNo,stage:act==="paid"?stages[0]:"",result,total:d.total,summary:d.rows.filter(x=>x.n).map(x=>x.name+' × '+x.n).join('、')})
-      shop.orders=shop.orders.slice(0,20)
-      if(act==='paid')shop.cart={}
-      this.setData({result,orderNo,lastTotal:d.total})
-      this.draw('result')
-     })
-   }
-   if(!d.owner)return
-   switch(act){
-    case 'verify':this.setData({verifyId:id,pinInput:''});return this.go('verify')
-    case 'team':case 'revoke':case 'staff':case 'fee':return this.run(async()=>{
-     const fee=Number(d.rate)
-     if(act==='fee'&&(!/^\d{1,5}$/.test(d.rate)||fee>10000))throw Error('请输入 0 至 10000 的整数')
-     const data=act==='team'?undefined:act==='staff'?{name:d.staffName}:act==='fee'?{fee}:{id}
-     await this.sync()
-     const team=await api.call(data?'POST':'GET','/'+shop.id+'/'+act,data,shop.token)
-     if(!team.snapshots)team.snapshots=[]
-     this.setData({team,rate:String(team.fee),card:team.pass||'',staffName:'',confirm:''})
-     this.draw('team',act==='fee'?'已保存模拟费率':act==='revoke'?'已撤销权限':'')
-    })
-    case 'share':return this.go('share')
-    case 'copyLink':{
-     if(typeof wx!=='undefined')return wx.setClipboardData({data:d.shareURL})
-     if(typeof my!=='undefined')return my.setClipboard({text:d.shareURL})
-     if(typeof navigator!=='undefined'&&navigator.clipboard)return navigator.clipboard.writeText(d.shareURL).then(()=>this.warn('顾客链接已复制'),()=>this.warn('请长按链接复制'))
-     return this.warn('请长按链接复制')
-    }
-    case 'restoreSelect':this.setData({version:Number(id)});return this.go('restore')
-    case 'restore':return this.run(async()=>{
-     const data=await api.call('POST','/'+shop.id+'/restore',{version:d.version,rev:shop.rev},shop.token)
-     Object.assign(shop,data)
-     this.draw('admin','已合并历史商品目录，请核对商品和库存')
-    })
-    case 'download':return this.run(async()=>{
-     const data=await api.call('GET','/'+shop.id+'/export',undefined,shop.token)
-     if(typeof window==='undefined')return this.warn('请在网页版登录后下载')
-     const a=document.createElement('a')
-     a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
-     a.download=shop.id+'-ledger.json';a.click()
-     setTimeout(()=>URL.revokeObjectURL(a.href),1000)
-     this.warn('已导出商品、交易与操作记录')
-    })
-    case 'erasePage':return this.go('erasePage')
-    case 'photo':
-     if(api?.choose)api.choose(this)
-     return
-    case 'noPhoto':return this.setData({picture:'',photoUrl:''})
-    case 'loss':return this.setData({loss:!d.loss})
-    case 'newExpense':{
-     const now=new Date()
-     this.setData({outLabel:'',outDay:new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10),outValue:'',outId:randomReceipt()})
-     return this.go('expense')
-    }
-    case 'voidAsk':{
-     const item=d.stats.expensesList.find(x=>x.id===id)
-     if(!item||item.voided)return
-     this.setData({outLabel:item.label,outValue:item.value,outId:id})
-     return this.go('voidExpense')
-    }
-    case 'saveExpense':case 'voidConfirm':return this.run(async()=>{
-     const cancel=act==='voidConfirm'
-     const data=cancel?{id:d.outId}:{key:d.outId,day:d.outDay.trim(),cents:amount(d.outValue),label:d.outLabel.trim()}
-     if(!cancel&&(!data.label||!data.cents))throw Error('请填写项目和金额，金额最多两位小数')
-     const stats=await api.call('POST','/'+shop.id+(cancel?'/voidexpense':'/expense'),data,shop.token)
-     this.setData({stats,outId:'',outLabel:'',outValue:''})
-     this.draw('stats',cancel?'支出已作废，原记录保留':'已记账，未发起扣款')
-    })
-    case 'business':return this.run(()=>this.change(shop.items,!d.opened))
-    case 'part':return this.setData({returnId:d.returnId===id?'':id,returnCount:'',loss:false})
-    case 'refund':{
-     const entry=d.stats.pending.concat(d.stats.records).find(e=>e.id===id)
-     const refundParts=cloud&&!entry.partial&&entry.parts.reduce((n,x)=>n+x.n,0)>1?entry.parts:[]
-     this.setData({refundId:id,loss:false,refundParts,returnId:'',returnCount:''});return this.go('refund')
-    }
-    case 'queue':case 'advance':case 'stats':case 'reverse':return this.run(async()=>{
-     const reverse=act==='reverse'
-     if(reverse&&d.returnId&&!/^[1-9]\d?$/.test(d.returnCount))throw Error('请填写退货件数')
-     let stats
-     const advancing=act==='advance'
-     const target=id||d.verifyId
-     const task=advancing&&d.stats.pending.find(x=>x.id===target)
-     if(api){
-      stats=await api.call(reverse||advancing?'POST':'GET','/'+shop.id+(reverse?'/refund':advancing?'/advance':'/report'),reverse?{id:d.refundId,loss:d.loss,product:d.returnId,count:d.returnId?Number(d.returnCount):0}:advancing?{id:target,step:task.step,pin:d.pinInput}:undefined,shop.token)
-      await this.sync()
-     }
-     else{
-      if(reverse){
-       const e=shop.entries.find(x=>x.id===d.refundId)
-       if(!e.refunded){e.refunded=true;adjustStock(shop,e.detail,1)}
-      }
-      if(advancing){
-       const e=shop.entries.find(x=>x.id===id)
-       if(!e.refunded&&(e.step||0)===task.step&&task.step<3)e.step=task.step+1
-      }
-      stats=report(shop.entries||[])
-     }
-     this.setData({stats,alert:'',pinInput:''});this.draw(advancing||act==='queue'?'queue':'stats',reverse?'已处理退款':'')
-    })
-    case 'add':case 'edit':
-     this.setData({picture:p?.picture||"",photoUrl:photoUrl(p?.picture),stock:p&&p.stock!=null?String(p.stock):"",unit:p&&p.unit!=null?(p.unit/100).toFixed(2):'',title:p?p.name:'',cost:p?(p.cents/100).toFixed(2):'',icon:p?p.icon:'📦',editId:p?id:''})
-     return this.go('edit')
-    case 'icon':return this.setData({icon:id})
-    case 'save':{
-     const cents=amount(d.cost),name=d.title.trim()
-     if(!name||name.length>24)return this.warn('请填写商品名称，最多 24 个字符')
-     if(!cents)return this.warn('价格范围 0.01 至 99999.99 元，最多两位小数')
-     if(!d.editId&&shop.items.length>=100)return this.warn('演示店铺最多 100 件商品')
-     const raw=d.unit.trim()
-     if(raw&&!/^\d{1,5}(\.\d{1,2})?$/.test(raw))return this.warn('成本应为非负金额，最多两位小数')
-     const stock=d.stock.trim()
-     if(stock&&!/^\d{1,8}$/.test(stock))return this.warn('库存请输入非负整数，最多 8 位')
-     const item={picture:d.picture,name,cents,stock:stock?Number(stock):null,unit:raw?amount(raw):null,icon:d.icon}
-     return this.run(()=>this.change(d.editId?shop.items.map(x=>x.id===d.editId?Object.assign({},x,item):x):[Object.assign(item,{id:uid(),live:true}),...shop.items]))
-    }
-    case 'toggle':return this.run(()=>this.change(shop.items.map(x=>x.id===id?Object.assign({},x,{live:!x.live}):x)))
-    case 'delete':this.setData({editId:id,title:p.name});return this.go('remove')
-    case 'remove':if(d.screen==='remove')return this.run(()=>this.change(shop.items.filter(x=>x.id!==d.editId)))
-   }
+   if(e.originalGross!=null)check(e.originalGross===(e.refunded?0:e.gross)+(e.returned||0))
+   const calc=sale(e.detail,e.detail,e.id)
+   check(['gross','cost','fee','missing'].every(k=>calc[k]===e[k]))
   }
+  for(const o of s.orders)check((o.method==null||methods.includes(o.method))&&named(o.summary,5000)&&named(o.result,30)&&/^\d+\.\d\d$/.test(o.total))
+  for(const x of s.expenses)check(named(x.label,24)&&int(x.cents,9999999)&&x.cents&&validDay(x.day))
+ }
+ return db
+}
+let storage,temporary=false,raw=null,db,shop,screen='shop',form={},query='',method=0,noticeTimer,old='',armed=false,orderLimit=30
+function tell(t){let f=$('#feedback');f.textContent=t;f.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>f.hidden=true,3300)}
+function clean(s){
+ for(const [id,n] of Object.entries(s.cart)){
+  const p=s.items.find(x=>x.id===id&&x.live)
+  if(!p||!n||p.stock===0)delete s.cart[id]
+  else s.cart[id]=Math.min(n,p.stock??99,99)
  }
 }
-
-const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
-// Keep navigation state free of shop data and access codes.
-const mobile=typeof window.addEventListener==='function' && typeof history!=='undefined'
-const parents={expense:'stats',voidExpense:'stats',admin:'shop',orders:'shop',edit:'admin',stats:'admin',queue:'admin',team:'admin',erasePage:'team',share:'admin',verify:'queue',refund:'stats',restore:'team',remove:'admin',confirm:'checkout',checkout:'shop',result:'shop',privacy:'stores',card:'admin'}
-let armed=false
-function navigation(){
- if(!mobile)return
- const d=page.data
- const child=!!parents[d.screen]||(d.sid&&['stores','mode'].includes(d.screen))
+function migrate(){
+ const list=[];let current,mode
+ for(const [i,m] of methods.entries()){
+  const prior=storage.getItem('standalone-v5-'+m)
+  if(!prior)continue
+  const data=JSON.parse(prior)
+  check(Array.isArray(data.list)&&data.list.length)
+  for(const s of data.list){
+   s.entries=s.entries||[];s.expenses=[]
+   const chosen=!current&&data.current===s.id
+   for(const o of s.orders)o.method=m
+   for(const e of s.entries)e.method=m
+   if(list.some(x=>x.id===s.id)){s.id='z'+s.id;s.name+='（旧支付宝）'}
+   if(chosen)current=s.id;clean(s);list.push(s)
+  }
+  mode=mode||data.mode
+ }
+ if(!list.length)list.push(seed('101','半岛咖啡',[['海盐拿铁',2600,0],['黄油可颂',1600,1],['抹茶牛乳',2200,2],['巴斯克蛋糕',3200,3]]),seed('102','晨光果铺',[['奶油草莓 · 盒',2990,5],['脆甜苹果 · 斤',890,6]]))
+ for(const s of list){s.entries=s.entries||[];s.expenses=s.expenses||[]}
+ return valid({version:6,mode:mode||'multi',current:current||list[0].id,list})
+}
+function select(){shop=db.list.find(s=>s.id===db.current)}
+function load(){
+ raw=storage.getItem(key)
+ db=raw===null?migrate():valid(JSON.parse(raw));select()
+}
+function init(){
+ try{storage=localStorage;storage.getItem(key)}
+ catch{temporary=true;storage={getItem:()=>raw,setItem(){}}}
+ try{load();render()}
+ catch{main.innerHTML='<div class="wrap notice">本机数据无法读取，已停止写入。请先保留原始数据。'+btn('raw','导出原始资料','back')+btn('reload','重新读取','back')+'</div>'}
+}
+function tx(change,dest,msg){
+ const before=db
+ db=clone(db);select()
  try{
-  if(child&&!armed){history.pushState({inner:true},'');armed=true}
-  if(!child&&armed){armed=false;history.back()}
- }catch(_){}
+  change();select();clean(shop)
+  const next=JSON.stringify(db);check(next.length<4700000,'本机数据已达到演示上限，请先导出备份')
+  if(storage.getItem(key)!==raw){throw Error('其他页面已更新记录，请刷新网页后重试')}
+  try{storage.setItem(key,next)}catch{throw Error('未保存，存储空间不足或浏览器禁止写入。请导出备份')}
+  raw=next
+ }catch(err){db=before;select();throw err}
+ if(dest)go(dest);else render()
+ if(msg)tell(msg)
 }
-function bindMobile(){
- if(!mobile)return
- const signal=document.getElementById('signal')
- function network(){
-  const offline=navigator.onLine===false
-  signal.hidden=!offline
-  signal.textContent=api?'当前离线，联网后请核对订单再操作':'离线中，本机体验可继续使用'
-  if(!offline&&api&&!document.hidden&&!page.data.busy){
-   if(page.data.screen==='shop'&&page.data.sid)page.refresh()
-   else page.poll()
-  }
+function btn(act,label,cls='soft',id='',disabled=false){return '<button type="button" class="'+cls+'" data-act="'+act+'" data-id="'+esc(id)+'" '+(disabled?'disabled':'')+'>'+esc(label)+'</button>'}
+function input(k,label,hint='',max=24,type='text'){
+ return '<label>'+esc(label)+'<input data-key="'+k+'" value="'+esc(form[k])+'" maxlength="'+max+'" placeholder="'+esc(hint)+'" '+(type==='date'?'type="date"':'inputmode="'+type+'"')+'></label>'
+}
+const card=t=>'<div class="card">'+t+'</div>',row=(a,b,c='')=>'<div class="row '+c+'"><div class="grow">'+a+'</div><div>'+b+'</div></div>'
+const muted=t=>'<div class="muted">'+esc(t)+'</div>',heading=t=>'<div class="h2 section">'+esc(t)+'</div>'
+const empty=t=>'<div class="empty">'+esc(t)+'</div>'
+const back=(dest='admin',label='返回管理')=>btn(dest,label,'back')
+const labelMoney=n=>'¥'+money(n)
+const thumb=p=>p.picture?'<img class="pic" alt="" src="'+esc(p.picture)+'">':'<div class="pic" aria-hidden="true">'+esc(p.icon)+'</div>'
+function search(hint){return '<input type="search" class="search" aria-label="'+hint+'" placeholder="'+hint+'" value="'+esc(query)+'" data-key="query">'}
+function filter(){
+ let n=0
+ for(const el of main.querySelectorAll('[data-match]')){
+  el.hidden=!el.dataset.match.toLowerCase().includes(query.trim().toLowerCase())
+  if(!el.hidden)n++
  }
- if(navigator.onLine===false)network()
- window.addEventListener('online',network)
- window.addEventListener('offline',network)
- window.addEventListener('popstate',()=>{
-  if(!armed)return
-  armed=false
-  const d=page.data
-  if(d.busy||d.screen==='card'){navigation();return}
-  const dest=parents[d.screen]||(d.sid?'shop':'mode')
-  if(dest==='admin'&&!d.owner)page.go('shop')
-  else if(dest==='stores'&&!d.sid)page.go(d.mode?'stores':'mode')
-  else page.go(dest)
- })
- let pending
- function focusInput(){
-  clearTimeout(pending)
-  pending=setTimeout(()=>{
-   const el=document.activeElement
-   if(!el||el.tagName!=='INPUT')return
-   const rect=el.getBoundingClientRect(),vv=window.visualViewport
-   const low=vv?vv.offsetTop:0,high=low+(vv?vv.height:window.innerHeight)
-   if(rect.bottom>high-28||rect.top<low+16)window.scrollBy(0,rect.top-low-(high-low-rect.height)/2)
-  },150)
+ const no=$('#noMatch');if(no)no.hidden=n>0||!query.trim()
+}
+function products(c,admin){
+ const list=c.rows.filter(p=>admin||p.live)
+ const control=p=>'<div class="row">'+(p.n?btn('minus','−','minus',p.id)+'<span class="num">'+p.n+'</span>':'')+btn('plus','＋','plus',p.id,shop.opened===false||p.n>=Math.min(99,p.stock??99))+'</div>'
+ return search('搜索商品名称')+'<div class="products">'+list.map(p=>'<div class="product" data-match="'+esc(p.name)+'">'+card('<div class="row">'+thumb(p)+'<div class="grow"><div class="strong">'+esc(p.name)+'</div><div class="price">¥'+p.price+'</div>'+muted(p.stockLabel)+'</div>'+(admin?muted(p.live?'在售':'已下架'):control(p))+'</div>'+(admin?'<div class="row actions">'+btn('edit','编辑商品','link',p.id)+btn('toggle',p.live?'下架':'上架','link',p.id)+btn('delete','删除','red',p.id)+'</div>':''))+'</div>').join('')+'</div><div id="noMatch" hidden>'+empty('没有匹配的商品，请更换关键词')+'</div>'+(!list.length?empty(admin?'添加第一件商品后即可上架':'暂无在售商品'):'')
+}
+const heroArt='<svg class="leaf" aria-hidden="true" viewBox="0 0 120 120" fill="none" stroke="#d9f4ab" stroke-width="3.5" stroke-linejoin="round"><g transform="rotate(-9 60 60)"><path fill="#ffffff12" d="M26 43H94L102 104H18Z"/><path d="M43 52V35a17 17 0 0 1 34 0v17M44 72Q60 96 76 72"/><path stroke="#fff" d="M92 12v20m-10-10h20M14 30v12M8 36h12"/></g></svg>'
+const pending=e=>!e.refunded&&(e.step||0)<3
+function view(c){
+ const s=shop,open=s.opened!==false,entries=s.entries,low=s.items.filter(p=>p.live&&p.stock!=null&&p.stock<4).length
+ const pend=entries.filter(pending),lines=c.rows.filter(x=>x.n)
+ switch(screen){
+ case 'shop':return '<div class="hero">'+heroArt+'<div class="copy"><div class="mark">PICK UP</div><div class="headline">'+(open?'到店自提':'暂停营业')+'</div>'+(open?'选好商品，体验模拟下单':'暂时仅可浏览商品')+'</div></div>'+row(heading('全部商品 · '+c.active),btn('reload','刷新商品','link'))+products(c,false)+'<div class="bar row"><div class="grow"><div class="small">已选 '+c.qty+' 件</div><div class="h2">¥'+c.total+'</div></div>'+(c.qty?btn('clear','清空','small'):'')+btn('checkout',open?'去结算 ›':'暂停接单','buy','',!open||!c.qty)+'</div>'
+ case 'admin':return (low?'<div class="notice">'+low+' 件商品库存低于 4 件，请补货</div>':'')+card(row(open?'营业中':'暂停营业',btn('business',open?'暂停接单':'恢复营业')))+ '<div class="row dashboard">'+btn('queue','待处理订单 · '+pend.length,'tile')+btn('stats','经营账本 ›','tile green')+'</div>'+row(btn('settings','门店与备份 ›','link'),btn('add','＋ 添加商品','mini'),'section')+heading('管理商品 · '+c.rows.length)+products(c,true)
+ case 'edit':return heading(form.id?'编辑商品':'添加商品')+card(input('title','商品名称','例如 鲜牛乳')+input('price','单价（元）','0.01 至 99999.99',8,'decimal')+input('unit','单位成本（元）','留空时不估算利润',8,'decimal')+input('stock','可售库存','留空不限量，0 为售罄',8,'numeric')+row(thumb(form),btn('photo','选择图片')+(form.picture?btn('noPhoto','移除图片','red'):''))+'<div class="grid">'+icons.map(i=>btn('icon',i,'emoji '+(i===form.icon?'chosen':''),i)).join('')+'</div>')+btn('save',form.id?'保存修改':'保存并上架','btn')+back('admin','取消')
+ case 'stores':return heading('我的店铺')+db.list.map(x=>btn('pick',x.name+(x.id===s.id?' · 当前店铺':' ›'),'card choose',x.id)).join('')+card(input('title','新建店铺','输入店铺名称',18)+btn('newstore','创建并管理','btn'))+back('settings','经营模式与备份')+back('shop','返回店铺')
+ case 'settings':return heading('门店与备份')+card(input('title','门店名称','输入店名',18)+btn('rename','保存店名','soft'))+card('经营模式'+muted('单商户只显示当前店铺，其他店铺数据会保留。')+switches(['单商户','多商户'],db.mode==='multi'?1:0,'mode')+(db.mode==='multi'?btn('stores','切换或新建店铺','back'):''))+card('本机数据'+muted('仅保存在当前浏览器。清理缓存或更换设备前请导出全部门店，备份包含图片和交易记录。')+btn('export','导出全部门店备份','btn')+back('restore','从备份恢复')+back('csv','导出当前门店流水 CSV'))+back()
+ case 'checkout':return heading('确认订单')+lines.map(x=>card(row(esc(x.name)+' × '+x.n,'¥'+x.subtotal))).join('')+card(row('门店自提','合计 ¥'+c.total))+heading('模拟支付方式')+switches(methods,method,'method')+muted('仅模拟流程，不会发起真实扣款。')+btn('pay','模拟支付 ¥'+c.total,'btn')+back('shop','返回修改')
+ case 'confirm':return card('<div class="center">'+methods[method]+' · 模拟收银台<div class="big">¥'+c.total+'</div>本次操作不会扣款</div>')+btn('paid','模拟成功','btn')+back('fail','模拟失败')+back('cancel','取消支付')
+ case 'result':return card('<div class="center">'+esc(form.result)+'<div class="big">¥'+esc(form.total)+'</div>'+esc(form.id)+'</div>')+btn('shop','返回店铺','btn')+back('orders','我的订单')
+ case 'orders':case 'queue':case 'stats':return ledger(s,pend)
+ case 'refund':{
+ const e=entries.find(x=>x.id===form.id)
+ return heading('确认模拟退款')+card(recordHtml(e)+heading('剩余可退 '+labelMoney(e.gross))+muted('选择商品可部分退货，未选择则整笔退回。')+e.detail.map(p=>btn('part',(form.part===p.id?'✓ ':'')+p.name+' × '+p.n,'back',p.id)).join('')+(form.part?input('count','退货数量','请输入件数',2,'numeric'):'')+switches(['可再售','报损'],+form.loss,'loss')+muted('报损保留成本且不回补库存。已删除或不限量商品不回补。'))+btn('reverse',form.part?'确认部分退款':'确认全额退款','btn danger')+back(form.from,'取消')
  }
- document.addEventListener('focusin',focusInput)
- window.addEventListener('resize',focusInput)
- if(window.visualViewport)window.visualViewport.addEventListener('resize',focusInput)
- main.addEventListener('keydown',e=>{
-  if(e.target.matches('[data-act]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}
- })
-}
-async function imageForFile(file){
- if(typeof createImageBitmap==='function'){
-  try{return await createImageBitmap(file)}catch(_){}
+ case 'expense':return heading('登记经营支出')+card(input('label','项目','例如 包装费')+input('value','金额（元）','0.00',8,'decimal')+input('day','发生日期','',10,'date')+muted('服务器租赁由商户另行承担。这里只记账，不扣款。'))+btn('saveExpense','确认记账','btn')+back('stats','取消')
  }
- return new Promise((resolve,reject)=>{
-  const img=new Image(),url=URL.createObjectURL(file)
-  img.onload=()=>{URL.revokeObjectURL(url);resolve(img)}
-  img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('无法解码图片'))}
-  img.src=url
- })
 }
-async function requestJSON(method,path,data,token){
- if(typeof navigator!=='undefined'&&navigator.onLine===false)throw Error('当前离线，请联网后重试')
- const ctrl=typeof AbortController==='function'?new AbortController():null
- let timer
- try{
-  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{if(ctrl)ctrl.abort();reject(Error('timeout'))},18000)})
-  const work=async()=>{
-   const r=await fetch('/shops'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data),...(ctrl?{signal:ctrl.signal}:{})})
-   const raw=await r.text()
-   let b
-   try{b=JSON.parse(raw)}catch(_){return {error:r.status===403?'访问被拦截，请记录页面错误编号':'服务暂不可用，请稍后重试'}}
-   return r.ok?b:{error:b.error||'操作没有完成，请刷新'}
-  }
-  const b=await Promise.race([work(),timeout])
-  if(b.error){const err=Error(b.error);err.server=true;throw err}
-  return b
- }catch(e){
-  if(e.server)throw e
-  throw Error(method==='GET'?'网络不稳定，请刷新重试':'未确认操作结果，请联网核对，勿重复提交')
- }finally{clearTimeout(timer)}
+function switches(labels,current,act){return '<div class="switch">'+labels.map((v,i)=>btn(act,v,current===i?'on':'',i)).join('')+'</div>'}
+function recordHtml(e){
+ const r=record(e)
+ return row('<strong>'+esc(r.stage)+'</strong>',labelMoney(e.refunded?0:e.gross))+'<p>'+esc(e.original||r.summary)+'</p>'+muted((e.method||'模拟支付')+' · '+r.stamp)+muted(e.id)+(e.returned?muted('累计已退 '+labelMoney(e.returned)+(e.refunded?'':' · 剩余 '+r.summary)):'')
 }
-
-const api=null
-const memory={}
-let storage
-try{storage=localStorage;storage.setItem('shop-demo-check','1');storage.removeItem('shop-demo-check')}catch(e){storage={getItem:k=>memory[k],setItem:(k,v)=>memory[k]=v}}
-let page,prev=''
-const main=document.querySelector('main')
-const buttons=document.querySelectorAll('button')
-function start(i){
- if(page&&page.data.busy)return
- if(page)page.onHide()
- buttons.forEach((b,j)=>b.className=i===j?'sel':'')
- page=create(i?'支付宝':'微信支付',{read:k=>JSON.parse(storage.getItem(k)),write:(k,v)=>storage.setItem(k,JSON.stringify(v))},api)
- page.setData=function(p){Object.assign(this.data,p);if(page===this)render()}
- page.onLoad({store:api?.cloud?new URLSearchParams(location.search).get('store'):''})
- if(page.data.screen==='mode')page.tap({currentTarget:{dataset:{act:'multi'}}})
+function ledger(s,pend){
+ const isStats=screen==='stats',orders=screen==='orders'
+ const es=s.entries
+ const byId=new Map(es.map(e=>[e.id,e]))
+ let head=orders?heading('我的订单'):back()+heading(isStats?'经营账本':'待处理订单 · '+pend.length)
+ if(isStats){
+  const r=report(es),spent=s.expenses.reduce((n,x)=>n+(x.voided?0:x.cents),0)
+  const net=es.reduce((n,e)=>n+(e.refunded?0:e.gross-e.cost-e.fee)-(e.damaged||0),0)
+  const unknown=r.missing||es.some(e=>e.unknownLoss)
+  head+='<div class="hero">扣除支出后余额（元）<div class="headline">'+(unknown?'成本不全':money(net-spent))+'</div>本机累计模拟数据，非实际净利润</div>'+card(row('退款后销售额','¥'+r.sales)+row('商品成本（含报损）',unknown?'未知':labelMoney(es.reduce((n,e)=>n+(e.refunded?0:e.cost)+(e.damaged||0),0)))+row('贡献利润',unknown?'暂不可算':labelMoney(net))+row('经营支出',labelMoney(spent))+(unknown?muted('历史订单有未填成本，无法准确计算利润。'):'')+back('csv','导出流水 CSV'))+row(heading('经营支出'),btn('expense','＋ 记一笔','mini'))+s.expenses.slice(0,orderLimit).map(x=>card(row(esc(x.label)+' · '+labelMoney(x.cents)+muted(x.day),x.voided?'已作废':btn('void','作废','red',x.id)))).join('')+heading('成交记录 · '+es.length)
+ }
+ const list=orders?s.orders:isStats?es:pend
+ const all=query?list.filter(x=>(x.id+' '+(x.summary||record(x).summary)).toLowerCase().includes(query.toLowerCase())):list
+ return head+(list.length?search('搜索单号或商品'):'')+'<div id="records">'+all.slice(0,orderLimit).map(x=>{
+  const e=orders?byId.get(x.id):x
+  if(!e)return card(row(esc(x.result),'¥'+esc(x.total))+'<p>'+esc(x.summary)+'</p>'+muted((x.method||'')+' · '+x.id))
+  return card(recordHtml(e)+(e.refunded?'':orders?(pending(e)&&!e.step&&!e.returned?btn('cancelOrder','取消待接订单','back red',e.id):''):'<div class="row actions">'+btn('refund','模拟退款','red',e.id)+(isStats?'':btn('advance',record(e).next,'mini',e.id))+'</div>'))
+ }).join('')+(!all.length?empty(query?'未找到记录':'暂无记录'):'')+((all.length>orderLimit||isStats&&s.expenses.length>orderLimit)?back('more','显示更多记录'):'')+'</div>'
+}
+const parents={checkout:'shop',confirm:'checkout',result:'shop',queue:'admin',stats:'admin',settings:'admin',stores:'shop',expense:'stats',edit:'admin',orders:'shop',admin:'shop'}
+function go(dest,values={}){
+ screen=dest;form=values;query='';orderLimit=30
+ if(dest==='settings')form.title=shop.name
+ if(dest==='expense')form.day=today()
+ if(dest==='shop'&&armed){armed=false;history.back()}
+ else if(dest!=='shop'&&!armed){try{history.pushState({child:1},'');armed=true}catch{}}
+ render();window.scrollTo(0,0)
 }
 function render(){
- const {outLabel,outDay,outValue,outId,picture,low,version,shareURL,returnId,returnCount,refundParts,access,cloud,staff,team,card,rescue,pin,photoUrl,staffName,rate,loss,alert,pinInput,verifyId,confirm,stock,opened,mode,unit,stats,refundId,provider,icons,screen,rows,shops,ordersList,busy,msg,owner,online,name,sid,code,qty,total,active,title,cost,icon,editId,result,orderNo,lastTotal}=page.data
- main.innerHTML=`<div class="wrap">
-<div class="row head"><div class="brand">小店集</div><div class="badge">${esc(cloud?'云端试用':online?'联网演示':'本机演示')} · 不扣款</div></div>
-${(screen==='mode'?false:sid)?`<div class="row store"><div class="grow"><div class="h1">${esc(name)}</div><div class="muted">${esc(online?'店铺码 ':'门店 ')}${esc(sid)}</div></div>${(mode==='multi')?`<div class="soft" data-act="stores" role="button" tabindex="0">切换店铺 ⇄</div>`:''}${(mode==='single')?`<div class="soft" data-act="mode" role="button" tabindex="0">单商户 · 设置</div>`:''}</div>`:''}
-${(screen==='shop'||screen==='admin'||screen==='orders')?`<div class="tabs">
-<div class="tab ${esc(screen==='shop'?'on':'')}" data-act="shop" role="button" tabindex="0">逛店</div>
-<div class="tab ${esc(screen==='orders'?'on':'')}" data-act="orders" role="button" tabindex="0">我的订单</div>
-${(owner)?`<div class="tab ${esc(screen==='admin'?'on':'')}" data-act="admin" role="button" tabindex="0">商家管理</div>`:''}
-</div>`:''}
-${(busy||msg)?`<div class="notice">${esc(busy?'同步中…':msg)}</div>`:''}
-${(screen==='mode')?`<div class="panel">
-${(cloud)?`<div class="notice">云端测试店 · 仅使用虚构资料和商品，不收取真实货款。<div class="link" data-act="privacy" role="button" tabindex="0">数据说明 ›</div></div>`:''}<div class="h1 section">选择经营模式</div><div class="muted">可随时切换，已保存的店铺和账本会保留。</div>
-<div class="hero" data-act="single" role="button" tabindex="0"><div class="mark">01 / SINGLE</div><div class="headline">单商户 ›</div>专注当前一家店，直接进入店铺</div>
-<div class="card" data-act="multi" role="button" tabindex="0"><div class="mark">02 / MULTI</div><div class="headline" style="color:#184b39">多商户 ›</div>创建或切换不同店铺，各店独立记账</div>
-</div>`:''}
-${(screen==='shop')?`<div class="panel shopGrid">
-${(cloud?(!owner):false)?`<div class="link section" data-act="exit" role="button" tabindex="0">离开本店并清除本机记录</div>`:''}<div class="hero"><div class="mark">PICK UP</div><div class="headline">${esc(opened?'到店自提':'暂停营业')}</div><div>${esc(opened?'线上选购，门店取货':'暂时仅可浏览商品')}</div><div class="art">🛍️</div></div>
-<div class="row section"><div class="h2">全部商品 · ${esc(active)}</div><div class="link" data-act="refresh" role="button" tabindex="0">刷新商品</div></div>
-${(!active)?`<div class="empty">店内暂无在售商品</div>`:''}
-${(rows||[]).map(item=>`<div class="product">${(item.live)?`<div class="row card">
-${(item.photoUrl)?`<img class="pic" mode="aspectFill" src="${esc(item.photoUrl)}">`:''}${(!item.photoUrl)?`<div class="pic">${esc(item.icon)}</div>`:''}<div class="grow"><div class="strong">${esc(item.name)}</div><div class="price">¥${esc(item.price)}</div><div class="muted">${esc(item.stockLabel)}</div></div>
-${(item.n)?`<div class="minus" data-id="${esc(item.id)}" data-act="minus" role="button" tabindex="0" aria-label="减少${esc(item.name)}">−</div>`:''}${(item.n)?`<div class="num">${esc(item.n)}</div>`:''}${(opened?item.stock!==0:false)?`<div class="plus" data-id="${esc(item.id)}" data-act="plus" role="button" tabindex="0" aria-label="增加${esc(item.name)}">＋</div>`:''}
-</div>`:''}</div>`).join('')}
-<div class="bar row"><div><div class="small">已选 ${esc(qty)} 件</div><div class="h2">¥${esc(total)}</div></div><div class="buy ${esc(qty?'':'dim')}" data-act="checkout" role="button" tabindex="0">去结算 ›</div></div>
-</div>`:''}
-${(screen==='admin')?`<div class="panel">
-${(cloud)?`<div class="row card"><div>店铺码 ${esc(sid)}</div><div class="soft" data-act="share" role="button" tabindex="0">分享进店链接 ›</div></div>`:''}
-${(low)?`<div class="notice">${esc(low)} 件在售商品库存不足 4 件，请及时补货。</div>`:''}
-${(alert)?`<div class="notice" data-act="queue" role="button" tabindex="0">${esc(alert)}</div>`:''}
-${(cloud)?`<div class="row section"><div class="strong">${esc(staff?'店员工作台':'店主管理')}</div>${(!staff)?`<div class="link" data-act="team" role="button" tabindex="0">成员与设置 ›</div>`:''}<div class="link" data-act="exit" role="button" tabindex="0">退出本店</div></div>`:''}
-${(!staff)?`<div>
-<div class="row card"><div class="strong">${esc(opened?'营业中':'暂停营业')}</div><div class="soft" data-act="business" role="button" tabindex="0">${esc(opened?'暂停接单':'恢复营业')}</div></div>
-<div class="row dashboard"><div class="tile" data-act="queue" role="button" tabindex="0"><div class="mark">ORDERS</div><div class="h2">订单处理 ›</div>接单 · 备货 · 取货</div><div class="tile green" data-act="stats" role="button" tabindex="0"><div class="mark">LEDGER</div><div class="h2">经营账本 ›</div>销售 · 利润 · 退款</div></div><div class="row section"><div class="h2">管理商品 · ${esc(rows.length)}</div><div class="mini" data-act="add" role="button" tabindex="0">＋ 添加商品</div></div>
-${(!rows.length)?`<div class="empty">添加第一件商品，设置价格后即可上架</div>`:''}
-${(rows||[]).map(item=>`<div class="card"><div class="row">${(item.photoUrl)?`<img class="pic" mode="aspectFill" src="${esc(item.photoUrl)}">`:''}${(!item.photoUrl)?`<div class="pic">${esc(item.icon)}</div>`:''}<div class="grow"><div class="strong">${esc(item.name)}</div><div class="price">¥${esc(item.price)}</div><div class="muted">${esc(item.stockLabel)}</div></div><div class="muted">${esc(item.live?'在售':'已下架')}</div></div>
-<div class="row actions"><div data-id="${esc(item.id)}" data-act="edit" role="button" tabindex="0">编辑价格 / 名称</div><div data-id="${esc(item.id)}" data-act="toggle" role="button" tabindex="0">${esc(item.live?'下架':'上架')}</div><div class="red" data-id="${esc(item.id)}" data-act="delete" role="button" tabindex="0">删除</div></div></div>`).join('')}
-</div>`:''}
-${(staff)?`<div class="hero" data-act="queue" role="button" tabindex="0">订单处理 ›</div>`:''}
-</div>`:''}
-${(screen==='stores')?`<div class="panel">
-<div class="h2 section">我的店铺</div><div class="link" data-act="mode" role="button" tabindex="0">更改经营模式 ›</div>
-${(shops||[]).map(item=>`<div class="row card" data-id="${esc(item.id)}" data-act="pick" role="button" tabindex="0"><div class="grow">${esc(item.name)}</div><div>${esc(item.id===sid?'当前店铺':'进入 ›')}</div></div>`).join('')}
-<div class="card"><div class="strong">新建店铺</div><input placeholder="输入店铺名称" maxlength="18" data-field="title" value="${esc(title)}" aria-label="输入店铺名称" enterkeyhint="next"><div class="btn" data-act="newstore" role="button" tabindex="0">创建并管理</div></div>
-${(online)?`<div class="card"><div class="strong">顾客进店 · 员工登录</div><input placeholder="输入 8 位店铺码" maxlength="8" data-field="code" value="${esc(code)}" aria-label="输入 8 位店铺码" enterkeyhint="next" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="btn" data-act="join" role="button" tabindex="0">进入店铺</div>${(cloud)?`<div><div class="strong section">店主 / 店员登录</div>填上方店铺码，再输入专属登录码或恢复码。<input maxlength="32" placeholder="32 位门店登录码" data-field="access" value="${esc(access)}" aria-label="32 位门店登录码" enterkeyhint="next" autocapitalize="off" autocorrect="off" spellcheck="false" type="password"><div class="btn" data-act="login" role="button" tabindex="0">登录管理</div><div class="back" data-act="privacy" role="button" tabindex="0">数据说明与清除</div></div>`:''}</div>`:''}
-${(sid)?`<div class="back" data-act="shop" role="button" tabindex="0">返回店铺</div>`:''}
-</div>`:''}
-${(screen==='share')?`<div class="panel"><div class="card"><div class="h2">顾客进店链接</div><div class="section">仅含公开店铺码，顾客无需登录。</div><div class="code">${esc(shareURL)}</div><div class="btn" data-act="copyLink" role="button" tabindex="0">复制链接</div><div class="back" data-act="admin" role="button" tabindex="0">返回管理</div></div></div>`:''}
-${(screen==='restore')?`<div class="panel"><div class="card"><div class="strong">确认合并目录版本 ${esc(version)}？</div><div class="section">恢复旧版名称、价格、成本、图片及上架状态。保留当前库存、新增商品和订单，找回的已删除商品默认下架，库存清零。</div><div class="btn" data-act="restore" role="button" tabindex="0">确认合并目录</div><div class="back" data-act="team" role="button" tabindex="0">取消</div></div></div>`:''}
-${(screen==='card')?`<div class="panel"><div class="card"><div class="h2">保存店主登录信息</div><div class="section">店铺码 ${esc(sid)} 可发给顾客。以下两组私密代码只展示一次，请分别保存，不要发给顾客。</div>店主登录码<div class="code"><div selectable="true">${esc(card)}</div></div>恢复码 · 使用后原登录码失效<div class="code"><div selectable="true">${esc(rescue)}</div></div><div class="btn" data-act="admin" role="button" tabindex="0">已保存，进入管理</div></div></div>`:''}
-${(screen==='team')?`<div class="panel"><div class="section link" data-act="admin" role="button" tabindex="0">‹ 返回管理</div>
-<div class="card"><div class="strong">添加店员</div><div class="muted">店员仅可接单、备货和核销取货。</div><input maxlength="16" placeholder="员工代称" data-field="staffName" value="${esc(staffName)}" aria-label="员工代称" enterkeyhint="next"><div class="btn" data-act="staff" role="button" tabindex="0">生成店员登录码</div>${(card)?`<div class="code">仅本次显示，请私下交给店员 <div selectable="true">${esc(card)}</div></div>`:''}${(team.members||[]).map(item=>`<div class="row section"><div>${esc(item.name)}</div><div class="red" data-id="${esc(item.id)}" data-act="revoke" role="button" tabindex="0">撤销权限</div></div>`).join('')}</div>
-<div class="card">模拟费率（100 基点 = 1%）<input maxlength="5" placeholder="基点" data-field="rate" value="${esc(rate)}" inputmode="numeric" aria-label="基点" enterkeyhint="next"><div class="btn" data-act="fee" role="button" tabindex="0">保存费率</div></div>
-<div class="card"><div class="strong">近期操作 · UTC</div>${(team.audit||[]).map(item=>`<div class="section muted">${esc(item.at)} · ${esc(item.who)} · ${esc(item.label)}</div>`).join('')}</div>
-<div class="card"><div class="strong">目录恢复 · 最近 5 次变更前</div><div class="muted">包含成交等操作前的快照，按 UTC 显示。新增员工等操作后请重新进入本页刷新。</div>${(team.snapshots||[]).map(item=>`<div class="row section" data-id="${esc(item.id)}" data-act="restoreSelect" role="button" tabindex="0"><div class="muted">${esc(item.at)}</div><div class="link">版本 ${esc(item.id)} ›</div></div>`).join('')}</div>
-<div class="back" data-act="download" role="button" tabindex="0">下载门店账本（网页版）</div><div class="back red" data-act="erasePage" role="button" tabindex="0">删除云端测试店</div></div>`:''}
-${(screen==='erasePage')?`<div class="panel"><div class="card">将删除本店云端商品、订单、成员、图片和记录，无法撤销。请输入当前店铺码。<input maxlength="8" placeholder="店铺码" data-field="confirm" value="${esc(confirm)}" aria-label="店铺码" enterkeyhint="next" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="btn danger" data-act="erase" role="button" tabindex="0">确认永久删除本店</div><div class="back" data-act="admin" role="button" tabindex="0">取消</div></div></div>`:''}
-${(screen==='verify')?`<div class="panel"><div class="card">确认顾客已到店，输入顾客出示的取货码。<input maxlength="6" placeholder="6 位取货码" data-field="pinInput" value="${esc(pinInput)}" inputmode="numeric" aria-label="6 位取货码" enterkeyhint="next"><div class="btn" data-act="advance" role="button" tabindex="0">核销并完成</div><div class="back" data-act="queue" role="button" tabindex="0">返回订单</div></div></div>`:''}
-${(screen==='privacy')?`<div class="panel"><div class="card"><div class="strong">仅用于模拟测试</div><div class="section">云端存储测试门店、员工代称、商品、图片、订单及操作记录。图片用于商品展示，持有图片链接的人可以查看。请勿上传个人或真实交易资料。</div><div class="section">店主可在成员与设置中删除云端测试店。设备会保存登录信息和最近订单，退出本店可清除本机店铺记录；其他设备需要分别清理。店铺码用于顾客进店，不要公开登录码。</div><div class="back" data-act="storesBack" role="button" tabindex="0">返回</div></div></div>`:''}
-${(screen==='edit')?`<div class="panel">
-<div class="h2 section">${esc(editId?'编辑商品':'添加商品')}</div>
-<div class="card">商品名称<input placeholder="例如 鲜牛乳" maxlength="24" data-field="title" value="${esc(title)}" aria-label="例如 鲜牛乳" enterkeyhint="next">单价（元）<input placeholder="0.00" maxlength="8" data-field="cost" value="${esc(cost)}" inputmode="decimal" aria-label="商品单价" enterkeyhint="next">单位成本（元）<input placeholder="可留空，成本不全时不估算利润" maxlength="8" data-field="unit" value="${esc(unit)}" inputmode="decimal" aria-label="单位成本" enterkeyhint="next">可售库存<input placeholder="留空不限量，填 0 表示售罄" maxlength="8" data-field="stock" value="${esc(stock)}" inputmode="numeric" aria-label="可售库存" enterkeyhint="next">${(cloud)?`<div>${(photoUrl)?`<img class="pic" src="${esc(photoUrl)}" mode="aspectFill">`:''}<div class="row section"><div class="mini" data-act="photo" role="button" tabindex="0">上传商品图</div>${(picture)?`<div class="red" data-act="noPhoto" role="button" tabindex="0">移除图片</div>`:''}</div></div>`:''}商品图标
-<div class="grid">${(icons||[]).map(item=>`<div class="emoji ${esc(icon===item?'chosen':'')}" data-id="${esc(item)}" data-act="icon" role="button" tabindex="0">${esc(item)}</div>`).join('')}</div></div>
-<div class="btn" data-act="save" role="button" tabindex="0">${esc(editId?'保存修改':'保存并上架')}</div><div class="back" data-act="admin" role="button" tabindex="0">取消</div>
-</div>`:''}
-${(screen==='queue')?`<div class="panel">
-<div class="row section"><div class="link" data-act="admin" role="button" tabindex="0">‹ 商家管理</div><div class="link" data-act="queue" role="button" tabindex="0">刷新订单</div></div>
-<div class="h2">待处理订单 · ${esc(stats.pending.length)}</div>
-${(!stats.pending.length)?`<div class="empty">暂无待处理订单</div>`:''}
-${(stats.pending||[]).map(item=>`<div class="card"><div class="row"><div class="strong">${esc(item.stage)}</div><div>¥${esc(item.value)}</div></div>
-<div class="section">${esc(item.summary)}</div><div class="muted">${esc(item.stamp)}</div><div class="muted">${esc(item.id)}</div>
-<div class="row actions">${(!staff)?`<div class="red" data-id="${esc(item.id)}" data-act="refund" role="button" tabindex="0">模拟退款</div>`:''}<div class="mini" data-id="${esc(item.id)}" data-act="${esc(cloud?(item.step===2?'verify':'advance'):'advance')}" role="button" tabindex="0">${esc(item.next)}</div></div></div>`).join('')}</div>`:''}
-${(screen==='stats')?`<div class="panel">
-<div class="row section"><div class="link" data-act="admin" role="button" tabindex="0">‹ 商家管理</div><div class="link" data-act="stats" role="button" tabindex="0">刷新账本</div></div>
-<div class="hero">累计贡献利润（元）<div class="headline">${esc(stats.margin)}</div>已扣商品成本和平台抽成，未扣其他费用</div>
-<div class="card"><div class="row"><div>退款后销售额</div><div>¥${esc(stats.sales)}</div></div><div class="row section"><div>商品成本（元）</div><div>${esc(stats.expenses)}</div></div><div class="row"><div>平台抽成</div><div>¥${esc(stats.fees)}</div></div></div>
-${(cloud)?`<div class="card">
-<div class="row"><div class="strong">门店经营支出</div><div class="mini" data-act="newExpense" role="button" tabindex="0">＋ 记一笔</div></div>
-<div class="section muted">如需租用服务器，由商户自行签约、支付和续费。此处仅记账，不会扣款。</div>
-<div class="row"><div>已登记支出</div><div>¥${esc(stats.spent)}</div></div>
-<div class="row section"><div>扣除后余额（元）</div><div class="strong">${esc(stats.remaining)}</div></div>
-<div class="muted">累计贡献利润减去已登记支出，未计入其他费用。</div>
-${(stats.expensesList||[]).map(item=>`<div class="row actions"><div class="grow">${esc(item.label)} · ¥${esc(item.value)}<div class="muted">${esc(item.day)}</div></div>${(item.voided)?`<div class="muted">已作废</div>`:''}${(!item.voided)?`<div class="red" data-id="${esc(item.id)}" data-act="voidAsk" role="button" tabindex="0">作废</div>`:''}</div>`).join('')}
-</div>`:''}
-${(stats.missing)?`<div class="notice">${esc(stats.missing)} 笔成交缺少成本，历史快照不会随商品改价而更新。</div>`:''}
-<div class="h2 section">最近成交 · 最多 50 笔</div>${(!stats.records.length)?`<div class="empty">完成一次模拟支付后，这里会显示成交记录。</div>`:''}
-${(stats.records||[]).map(item=>`<div class="card"><div class="strong">${esc(item.summary)}</div><div class="muted">${esc(item.partial?'部分退货 · ':'')}${esc(item.stage)} · ${esc(item.stamp)}</div><div class="muted">${esc(item.id)}</div><div class="row section"><div>¥${esc(item.value)}</div>${(item.refunded)?`<div>已全额冲销</div>`:''}${(!item.refunded)?`<div class="red" data-id="${esc(item.id)}" data-act="refund" role="button" tabindex="0">模拟退款</div>`:''}</div></div>`).join('')}
-</div>`:''}
-${(screen==='expense')?`<div class="panel">
-<div class="card"><div class="h2 section">登记门店支出</div>
-项目<input maxlength="24" placeholder="例如 包装费、设备维护费" data-field="outLabel" value="${esc(outLabel)}" aria-label="例如 包装费、设备维护费" enterkeyhint="next">
-实际支出（元）<input maxlength="8" placeholder="0.00" data-field="outValue" value="${esc(outValue)}" inputmode="decimal" aria-label="0.00" enterkeyhint="next">
-发生日期<input maxlength="10" placeholder="YYYY-MM-DD" data-field="outDay" value="${esc(outDay)}" aria-label="YYYY-MM-DD" enterkeyhint="next">
-<div class="muted section">请勿重复计入已经扣除的商品成本和平台抽成。只使用模拟数据。</div>
-<div class="btn" data-act="saveExpense" role="button" tabindex="0">确认记账</div><div class="back" data-act="stats" role="button" tabindex="0">取消</div></div></div>`:''}
-${(screen==='voidExpense')?`<div class="panel"><div class="card"><div class="strong">作废「${esc(outLabel)}」¥${esc(outValue)}？</div><div class="section">该笔支出将不再参与计算，原记录保留。</div><div class="btn danger" data-act="voidConfirm" role="button" tabindex="0">确认作废</div><div class="back" data-act="stats" role="button" tabindex="0">返回账本</div></div></div>`:''}
-${(screen==='refund')?`<div class="panel"><div class="card">处理退款 ${esc(refundId)}<div class="section">默认退回整笔剩余金额，不会实际退款。${(refundParts.length)?`<div class="section">如需部分退货，选择一种可再售商品。每单支持一次部分退货。${(refundParts||[]).map(item=>`<div class="back" data-id="${esc(item.id)}" data-act="part" role="button" tabindex="0">${esc(returnId===item.id?'✓ ' : '')}${esc(item.name)} × ${esc(item.n)}</div>`).join('')}${(returnId)?`<input placeholder="本次退货数量" maxlength="2" data-field="returnCount" value="${esc(returnCount)}" inputmode="numeric" aria-label="本次退货数量" enterkeyhint="next">`:''}</div>`:''}${(returnId?false:cloud)?`<div class="soft section" data-act="loss" role="button" tabindex="0">${esc(loss?'已报损，不补库存，保留成本':'可再售，回补库存与成本')} · 点此切换</div>`:''}</div><div class="btn danger" data-act="reverse" role="button" tabindex="0">${esc(returnId?'确认部分退款':'确认退回剩余金额')}</div><div class="back" data-act="stats" role="button" tabindex="0">取消</div></div></div>`:''}
-${(screen==='remove')?`<div class="panel"><div class="card"><div class="h2">删除「${esc(title)}」？</div><div class="section">删除后无法恢复，历史订单仍会保留。</div><div class="btn danger" data-act="remove" role="button" tabindex="0">确认删除</div><div class="back" data-act="admin" role="button" tabindex="0">取消</div></div></div>`:''}
-${(screen==='checkout')?`<div class="panel">
-<div class="row section"><div class="h2">确认订单</div><div class="link" data-act="clear" role="button" tabindex="0">清空购物车</div></div>
-${(rows||[]).map(item=>`<div class="product">${(item.n)?`<div class="row card"><div class="grow">${esc(item.name)} × ${esc(item.n)}</div><div>¥${esc(item.subtotal)}</div></div>`:''}</div>`).join('')}
-<div class="row card"><div>门店自提</div><div>${esc(provider)}</div></div>
-<div class="btn" data-act="pay" role="button" tabindex="0">模拟支付 ¥${esc(total)}</div><div class="back" data-act="shop" role="button" tabindex="0">返回修改</div>
-</div>`:''}
-${(screen==='confirm')?`<div class="panel"><div class="card center">${esc(provider)} · 模拟收银台<div class="big">¥${esc(total)}</div>本次操作不会扣款</div><div class="btn" data-act="paid" role="button" tabindex="0">模拟成功</div><div class="back" data-act="fail" role="button" tabindex="0">模拟失败</div><div class="back" data-act="cancel" role="button" tabindex="0">取消支付</div></div>`:''}
-${(screen==='result')?`<div class="panel"><div class="center card">${esc(result)}<div class="big">¥${esc(lastTotal)}</div>${esc(orderNo)}${(pin)?`<div class="h2 section">取货码 ${esc(pin)}</div>`:''}</div><div class="btn" data-act="shop" role="button" tabindex="0">返回店铺</div><div class="back" data-act="orders" role="button" tabindex="0">我的订单</div></div>`:''}
-${(screen==='orders')?`<div class="panel"><div class="section muted">本机在此店的最近 20 笔演示订单</div><div class="link" data-act="orders" role="button" tabindex="0">刷新订单状态</div>${(!ordersList.length)?`<div class="empty">暂无订单</div>`:''}${(ordersList||[]).map(item=>`<div class="card"><div class="row strong"><div>${esc(item.stage||item.result)}</div><div>¥${esc(item.total)}</div></div><div class="section">${esc(item.summary)}</div>${(item.refundText)?`<div class="muted">${esc(item.refundText)}</div>`:''}${(item.refundText?false:(cloud?item.stage==='待接单':false))?`<div class="back red" data-id="${esc(item.id)}" data-act="cancelSale" role="button" tabindex="0">取消待接订单</div>`:''}${(item.pin)?`<div class="strong">取货码 ${esc(item.pin)}</div>`:''}<div class="muted">${esc(item.id)}</div></div>`).join('')}</div>`:''}
-</div>`
- if(prev!==screen){navigation();window.scrollTo(0,0);main.querySelector('.panel')?.classList.add('slide');prev=screen}
+ const c=catalog(shop.items,shop.cart),root=['shop','admin','orders'].includes(screen)
+ main.innerHTML='<div class="wrap">'+row('<div class="brand">小店集</div>','<div class="badge">本机演示 · 不扣款</div>','head')+(temporary?'<div class="notice">临时模式 · 关闭后记录会丢失，请先导出备份</div>':'')+row('<div class="h1">'+esc(shop.name)+'</div>'+muted('门店 '+shop.id+' · 仅当前浏览器可见'),root?(db.mode==='multi'?btn('stores','切换店铺 ⇄'):btn('settings','单商户 · 设置')):'','store')+(root?'<div class="tabs">'+['shop','orders','admin'].map((a,i)=>btn(a,['逛店','我的订单','商家管理'][i],'tab '+(screen===a?'on':''))).join('')+'</div>':'')+'<div class="panel '+(screen==='shop'||screen==='admin'?'wide ':'')+(old===screen?'':'slide')+'">'+view(c)+'</div></div>'
+ old=screen
+ for(const b of main.querySelectorAll('.plus,.minus')){
+  b.setAttribute('aria-label',(b.dataset.act==='plus'?'增加':'减少')+shop.items.find(p=>p.id===b.dataset.id).name)
+ }
+ for(const b of main.querySelectorAll('.switch button,.tabs button'))b.setAttribute('aria-pressed',String(b.classList.contains('on')))
+ filter()
 }
-main.oninput=e=>{const el=e.target,k=el.dataset.field;if(!k)return
- const value=['cost','unit','outValue'].includes(k)?el.value.replace(/[,，。]/g,'.'):el.value
- if(value!==el.value)el.value=value
- page.data[k]=value}
-main.onclick=e=>{const el=e.target.closest('[data-act]');if(el)page.tap({currentTarget:el})}
-buttons.forEach((b,i)=>b.onclick=()=>start(i))
-start(0)
-bindMobile()
-if(typeof window.setInterval==='function'&&location.protocol.startsWith('http')&&document.querySelector('meta[name=cloud]')&&location.search.includes('sync=1')===!!api){
- const entry=document.createElement('a');entry.href=api?'/':'/?sync=1'
- entry.innerText=api?'返回本机体验':'云端门店 · 创建 / 登录 / 进店 →'
- entry.style.cssText='display:block;padding:12px 10px;background:#164e40;color:white;text-align:center;font-size:15px;border-radius:0 0 18px 18px;text-decoration:none'
- document.body.prepend(entry)
+function refund(s,id,f){
+ const e=s.entries.find(x=>x.id===id)
+ check(e&&!e.refunded,'该笔交易已经退款')
+ const parts=f.part?e.detail.filter(x=>x.id===f.part).map(x=>({...x,n:Number(f.count)})):e.detail
+ check(parts.length&&(!f.part||(/^[1-9]\d?$/.test(f.count)&&parts[0].n<=e.detail.find(x=>x.id===f.part).n)),'请填写可退范围内的件数')
+ if(!e.original){e.original=record(e).summary;e.originalGross=e.gross}
+ const refunded=sale(parts,parts,id)
+ if(f.loss){e.damaged=(e.damaged||0)+refunded.cost;if(refunded.missing)e.unknownLoss=true}
+ else{
+  adjustStock(s,parts,1)
+  check(s.items.every(x=>x.stock==null||x.stock<=99999999),'回补后超出库存上限，请先盘点')
+ }
+ e.returned=(e.returned||0)+refunded.gross
+ ;if(!e.refunds)e.refunds=[];e.refunds.push({at:date(),loss:!!f.loss,cents:refunded.gross,summary:parts.map(x=>x.name+' × '+x.n).join('、')})
+ const rest=e.detail.map(x=>({...x,n:x.n-(parts.find(p=>p.id===x.id)?.n||0)})).filter(x=>x.n)
+ if(!rest.length)e.refunded=true
+ else Object.assign(e,sale(rest,rest,id),{at:e.at,partial:true})
 }
-if(api?.cloud)document.addEventListener('visibilitychange',()=>{if(document.hidden)page.onHide();else{page.onShow();page.poll()}})
-const nav=document.querySelector('nav');if(nav)nav.hidden=false
+function download(text,name,type='application/json'){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}))
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function csv(){
+ const rows=[['发生时间','单号','项目','类型','金额（元）','模拟渠道']]
+ for(const e of shop.entries){
+  rows.push([e.at,e.id,e.original||record(e).summary,'销售',money(e.originalGross??e.gross),e.method])
+  for(const r of e.refunds||[])rows.push([r.at,e.id,r.summary,r.loss?'退款报损':'退款',money(-r.cents),e.method])
+  if(e.refunded&&!e.refunds)rows.push(['',e.id,'旧版退款','退款',money(-e.gross),e.method])
+ }
+ for(const x of shop.expenses)rows.push([x.day,x.id,x.label,x.voided?'作废支出':'经营支出',x.voided?'0.00':money(-x.cents),''])
+ const quote=(v,i)=>{let t=String(v??'');if(i!==4&&/^\s*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}
+ download('\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\r\n'),'ledger-'+shop.id+'-'+today()+'.csv','text/csv;charset=utf-8')
+}
+function tap(act,id){
+ if(act==='raw')return download(JSON.stringify([key,...methods.map(m=>'standalone-v5-'+m)].map(k=>[k,storage.getItem(k)])),'original.json')
+ if(act==='reload')return location.reload()
+ const s=shop,p=s.items.find(x=>x.id===id),f=form,c=catalog(s.items,s.cart)
+ switch(act){
+ case 'export':return download(JSON.stringify(db),'shops-'+today()+'.json')
+ case 'csv':return csv()
+ case 'restore':case 'photo':return $('#'+act).click()
+ case 'noPhoto':f.picture='';return render()
+ case 'icon':f.icon=id;return render()
+ case 'mode':return tx(()=>db.mode=id==='1'?'multi':'single','settings','经营模式已保存')
+ case 'pick':return tx(()=>db.current=id,'shop')
+ case 'rename':case 'newstore':{
+  const name=(f.title||'').trim()
+  check(name&&name.length<=18,'请填写 1 至 18 个字符的店名')
+  check(!db.list.some(x=>x.name===name&&(act==='newstore'||x.id!==s.id)),'店名已存在')
+  return tx(()=>{
+   if(act==='rename')shop.name=name
+   else{check(db.list.length<100,'已达到 100 家门店');db.current=uid();db.list.unshift({...seed(db.current,name,[]),entries:[],expenses:[]})}
+  },'admin','门店已保存')
+ }
+ case 'business':return tx(()=>shop.opened=s.opened===false,'admin')
+ case 'add':case 'edit':return go('edit',p?{id,title:p.name,price:money(p.cents),unit:p.unit==null?'':money(p.unit),stock:p.stock??'',picture:p.picture,icon:p.icon}:{icon:'📦'})
+ case 'save':{
+  const name=(f.title||'').trim(),cents=amount(f.price),unit=String(f.unit??'').trim(),stock=String(f.stock??'').trim()
+  check(name&&name.length<=24,'请填写商品名称')
+  check(!s.items.some(x=>x.name===name&&x.id!==f.id),'同名商品已存在，请区分规格')
+  check(cents,'单价为 0.01 至 99999.99 元，最多两位小数')
+  check(!unit||/^\d{1,5}(\.\d{1,2})?$/.test(unit),'请填写有效成本，最多两位小数')
+  check(!stock||/^\d{1,8}$/.test(stock),'库存为 0 至 99999999 的整数')
+  const patch={name,cents,unit:unit?amount(unit):null,stock:stock?Number(stock):null,picture:f.picture||'',icon:f.icon}
+  return tx(()=>{
+   if(f.id)Object.assign(shop.items.find(x=>x.id===f.id),patch)
+   else{check(shop.items.length<100,'商品最多 100 件');shop.items.unshift({...patch,id:'p'+uid(),live:true})}
+  },'admin','商品已保存')
+ }
+ case 'toggle':return tx(()=>shop.items.find(x=>x.id===id).live=!p.live,null,p.live?'已下架':'已上架')
+ case 'delete':
+  check(!s.entries.some(e=>pending(e)&&e.detail.some(x=>x.id===id)),'此商品还有待处理订单，请先下架')
+  if(confirm('确认删除「'+p.name+'」？历史订单保留，之后退款无法回补该商品。'))return tx(()=>shop.items=shop.items.filter(x=>x.id!==id),null,'商品已删除')
+  return
+ case 'plus':case 'minus':{
+  check(p?.live&&act==='minus'||p?.live&&s.opened!==false,'当前不可购买')
+  const n=(s.cart[id]||0)+(act==='plus'?1:-1)
+  check(n>=0&&n<=Math.min(99,p.stock??99),'数量超过限额')
+  return tx(()=>shop.cart[id]=n)
+ }
+ case 'clear':if(confirm('清空当前店铺购物车？'))return tx(()=>shop.cart={});return
+ case 'method':method=Number(id);return render()
+ case 'checkout':case 'pay':
+  check(c.qty&&s.opened!==false,'请重新确认商品')
+  return act==='checkout'?go('checkout'):go('confirm',{id:'D'+uid()})
+ case 'paid':case 'fail':case 'cancel':{
+  check(screen==='confirm'&&c.qty&&s.opened!==false,'订单已处理')
+  const o={id:f.id,total:c.total,method:methods[method],result:{paid:'模拟支付成功',fail:'模拟支付失败',cancel:'已取消支付'}[act],summary:c.rows.filter(x=>x.n).map(x=>x.name+' × '+x.n).join('、')}
+  tx(()=>{
+   check(shop.orders.length<10000&&!shop.orders.some(x=>x.id===o.id),'订单重复或已达上限')
+   if(act==='paid'){
+    const e=sale(shop.items,c.rows.filter(x=>x.n),o.id)
+    for(const x of e.detail)delete x.picture
+    adjustStock(shop,e.detail,-1)
+    shop.entries.unshift({...e,original:o.summary,originalGross:e.gross,method:o.method})
+    shop.cart={}
+   }
+   shop.orders.unshift(o)
+  },'result');form=o;return render()
+ }
+ case 'advance':return tx(()=>{const e=shop.entries.find(x=>x.id===id);check(pending(e),'订单已结束');e.step=(e.step||0)+1},null,'处理完成')
+ case 'cancelOrder':if(confirm('取消待接订单并回补库存？'))return tx(()=>{const e=shop.entries.find(x=>x.id===id);check(!e.step&&!e.returned,'订单状态已更新');refund(shop,id,{})},'orders','订单已取消');return
+ case 'refund':return go('refund',{id,loss:false,from:screen})
+ case 'part':f.part=f.part===id?'':id;f.count='';return render()
+ case 'loss':f.loss=id==='1';return render()
+ case 'reverse':return tx(()=>refund(shop,f.id,f),f.from,'模拟退款已记录')
+ case 'saveExpense':{
+  const label=(f.label||'').trim(),cents=amount(f.value)
+  check(label&&label.length<=24&&cents,'请填写项目和有效金额')
+  check(validDay(f.day)&&f.day<=today(),'请选择有效的支出日期，不能晚于今天')
+  return tx(()=>{check(shop.expenses.length<10000,'支出已达上限');shop.expenses.unshift({id:uid(),label,cents,day:f.day})},'stats','已记账，不扣款')
+ }
+ case 'void':if(confirm('作废这笔支出？原记录会保留。'))return tx(()=>shop.expenses.find(x=>x.id===id).voided=date(),null,'已作废');return
+ case 'more':orderLimit+=30;return render()
+ default:if(parents[act]||act==='shop')go(act)
+ }
+}
+function fail(e){tell(e.message||'操作未完成，请检查数据')}
+let locked=false
+async function invoke(el){
+ if(locked||!el.isConnected)return
+ $('#feedback').hidden=true
+ const {act,id}=el.dataset
+ locked=true
+ try{
+  const action=()=>{if(!el.isConnected)return
+   const focused=document.activeElement===el
+   tap(act,id)
+   if(focused&&!el.isConnected){
+    const next=Array.from(main.querySelectorAll('button')).find(b=>b.dataset.act===act&&b.dataset.id===id&&!b.disabled)
+    if(next)next.focus({preventScroll:true})
+   }}
+  if(navigator.locks&&/^(paid|cancel|fail|plus|minus|save|saveExpense|advance|reverse|toggle|newstore|rename|business|pick|mode)$/.test(act))await navigator.locks.request(key,action)
+  else action()
+ }catch(e){fail(e)}
+ finally{locked=false}
+}
+main.onclick=e=>{const el=e.target.closest('button[data-act]');if(el&&!el.disabled)invoke(el)}
+main.oninput=e=>{
+ const el=e.target,k=el.dataset.key
+ if(!k)return
+ if(k==='query'){
+  query=el.value
+  if(['orders','queue','stats'].includes(screen)){
+   const temp=document.createElement('div');temp.innerHTML=ledger(shop,shop.entries.filter(pending));$('#records').innerHTML=temp.querySelector('#records').innerHTML
+  }else filter()
+ }else{
+  if(['unit','price','value'].includes(k))el.value=el.value.replace(/[,，。]/g,'.')
+  form[k]=el.value
+ }
+}
+window.addEventListener('popstate',()=>{
+ if(!armed)return
+ armed=false
+ go(screen==='refund'?form.from:parents[screen]||'shop')
+})
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return
+ if(['shop','admin','queue','stats','orders'].includes(screen)){
+  try{load();render();tell('其他页面更新了数据，已重新读取')}catch{tell('读取失败，请重新加载')}
+ }else tell('其他页面已更新，请重新加载后再操作')
+})
+$('#restore').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ const previousRaw=raw
+ try{
+  check(file.size<8000000,'备份超过 8 MB')
+  const imported=valid(JSON.parse(await file.text()))
+  check(previousRaw===raw)
+  if(!confirm('将替换当前浏览器中的全部门店，导入 '+imported.list.length+' 家。请确认已另存旧备份。'))return
+  tx(()=>db=imported,'shop','备份恢复完成')
+ }catch{tell('恢复失败，原数据未替换。请检查文件、可用空间或重新加载')}
+}
+$('#photo').onchange=async e=>{
+ const file=e.target.files[0],draft=form;e.target.value=''
+ if(!file)return
+ const url=URL.createObjectURL(file)
+ try{
+  check(file.size<=10000000&&/^image\/(jpeg|png|webp)$/.test(file.type),'请选择 10 MB 以内的 JPEG、PNG 或 WebP 图片')
+  const img=new Image()
+  await new Promise((ok,bad)=>{img.onload=ok;img.onerror=()=>bad(Error('图片无法读取'));img.src=url})
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=300
+  const g=canvas.getContext('2d'),n=Math.min(img.width,img.height)
+  g.fillStyle='#fff';g.fillRect(0,0,300,300);g.drawImage(img,(img.width-n)/2,(img.height-n)/2,n,n,0,0,300,300)
+  const picture=canvas.toDataURL('image/jpeg',.72)
+  check(picture.length<110000,'图片过大，请更换图片')
+  if(form===draft&&screen==='edit'){form.picture=picture;render()}
+ }catch(err){fail(err)}finally{URL.revokeObjectURL(url)}
+}
+init()
+
 </script></html>
