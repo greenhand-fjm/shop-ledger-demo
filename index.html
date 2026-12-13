@@ -236,6 +236,8 @@ function valid(db){
   check(named(s.name,32)&&list(s.items,100)&&unique(s.items)&&s.items.every(item)&&s.cart&&typeof s.cart==='object'&&!Array.isArray(s.cart))
   check(Object.entries(s.cart).every(([id,n])=>int(n,99)&&s.items.some(p=>p.id===id&&p.live&&(p.stock==null||p.stock>=n))))
   check(list(s.orders)&&unique(s.orders)&&list(s.entries)&&unique(s.entries)&&list(s.expenses)&&unique(s.expenses))
+  check(s.opened==null||typeof s.opened==='boolean')
+  const sales=new Map(s.entries.map(e=>[e.id,e]))
   for(const e of s.entries){
    check(list(e.detail,100)&&e.detail.length&&unique(e.detail)&&e.detail.every(p=>item(p)&&int(p.n,99)&&p.n)&&int(e.step??0,3)&&Number.isFinite(Date.parse(e.at)))
    check(e.refunded==null||typeof e.refunded==='boolean')
@@ -243,7 +245,12 @@ function valid(db){
    check(int(e.damaged??0,1e12)&&int(e.returned??0,1e12))
    check(e.original==null||named(e.original,5000))
    check(e.step==null||int(e.step,3))
+   check(e.unknownLoss==null||typeof e.unknownLoss==='boolean')
+   check(e.partial==null||typeof e.partial==='boolean')
+   if(e.returned||e.damaged||e.unknownLoss||e.partial)check(e.refunds?.length&&e.originalGross!=null)
    if(e.refunds!=null){
+    check(e.refunds.length&&e.returned>0&&(e.refunded||e.partial))
+    check(!(e.damaged||e.unknownLoss)||e.refunds.some(r=>r.loss))
     check(list(e.refunds)&&e.refunds.every(r=>named(r.summary,5000)&&int(r.cents,1e12)&&r.cents&&typeof r.loss==='boolean'&&Number.isFinite(Date.parse(r.at))))
     check(e.refunds.reduce((a,r)=>a+r.cents,0)===e.returned)
    }
@@ -251,8 +258,19 @@ function valid(db){
    const calc=sale(e.detail,e.detail,e.id)
    check(['gross','cost','fee','missing'].every(k=>calc[k]===e[k]))
   }
-  for(const o of s.orders)check((o.method==null||methods.includes(o.method))&&named(o.summary,5000)&&named(o.result,30)&&/^\d+\.\d\d$/.test(o.total))
-  for(const x of s.expenses)check(named(x.label,24)&&int(x.cents,9999999)&&x.cents&&validDay(x.day))
+  for(const o of s.orders){
+   check((o.method==null||methods.includes(o.method))&&named(o.summary,5000)&&['模拟支付成功','已取消支付','模拟支付失败'].includes(o.result)&&typeof o.total==='string'&&/^\d+\.\d\d$/.test(o.total))
+   const e=sales.get(o.id)
+   check((o.result==='模拟支付成功')===!!e)
+   if(e){
+    check(o.total===money(e.originalGross??e.gross)&&o.method===e.method)
+    check(o.summary===(e.original||record(e).summary))
+    sales.delete(o.id)
+   }
+  }
+  // Older demos kept only the last 20 customer receipts. New sales retain their receipt.
+  check([...sales.values()].every(e=>!e.receiptRequired))
+  for(const x of s.expenses)check(named(x.label,24)&&int(x.cents,9999999)&&x.cents&&validDay(x.day)&&(x.voided==null||typeof x.voided==='string'&&Number.isFinite(Date.parse(x.voided))))
  }
  return db
 }
@@ -287,9 +305,13 @@ function migrate(){
  return valid({version:6,mode:mode||'multi',current:current||list[0].id,list})
 }
 function select(){shop=db.list.find(s=>s.id===db.current)}
-function load(){
- raw=storage.getItem(key)
- db=raw===null?migrate():valid(JSON.parse(raw));select()
+let unreadable=false
+function load(keepStore=false){
+ const nextRaw=storage.getItem(key)
+ if(keepStore&&raw!==null&&nextRaw===null)throw Error('浏览器记录已清除')
+ const next=nextRaw===null?migrate():valid(JSON.parse(nextRaw))
+ if(keepStore&&next.mode==='multi'&&next.list.some(s=>s.id===shop.id))next.current=shop.id
+ db=next;raw=nextRaw;select();unreadable=false
 }
 function init(){
  try{storage=localStorage;storage.getItem(key)}
@@ -298,6 +320,7 @@ function init(){
  catch{main.innerHTML='<div class="wrap notice">本机数据无法读取，已停止写入。请先保留原始数据。'+btn('raw','导出原始资料','back')+btn('reload','重新读取','back')+'</div>'}
 }
 function tx(change,dest,msg){
+ check(!unreadable,'读取异常，已暂停写入，请先备份')
  const before=db
  db=clone(db);select()
  try{
@@ -344,7 +367,7 @@ function view(c){
  case 'admin':return (low?'<div class="notice">'+low+' 件商品库存低于 4 件，请补货</div>':'')+card(row(open?'营业中':'暂停营业',btn('business',open?'暂停接单':'恢复营业')))+ '<div class="row dashboard">'+btn('queue','待处理订单 · '+pend.length,'tile')+btn('stats','经营账本 ›','tile green')+'</div>'+row(btn('settings','门店与备份 ›','link'),btn('add','＋ 添加商品','mini'),'section')+heading('管理商品 · '+c.rows.length)+products(c,true)
  case 'edit':return heading(form.id?'编辑商品':'添加商品')+card(input('title','商品名称','例如 鲜牛乳')+input('price','单价（元）','0.01 至 99999.99',8,'decimal')+input('unit','单位成本（元）','留空时不估算利润',8,'decimal')+input('stock','可售库存','留空不限量，0 为售罄',8,'numeric')+row(thumb(form),btn('photo','选择图片')+(form.picture?btn('noPhoto','移除图片','red'):''))+'<div class="grid">'+icons.map(i=>btn('icon',i,'emoji '+(i===form.icon?'chosen':''),i)).join('')+'</div>')+btn('save',form.id?'保存修改':'保存并上架','btn')+back('admin','取消')
  case 'stores':return heading('我的店铺')+db.list.map(x=>btn('pick',x.name+(x.id===s.id?' · 当前店铺':' ›'),'card choose',x.id)).join('')+card(input('title','新建店铺','输入店铺名称',18)+btn('newstore','创建并管理','btn'))+back('settings','经营模式与备份')+back('shop','返回店铺')
- case 'settings':return heading('门店与备份')+card(input('title','门店名称','输入店名',18)+btn('rename','保存店名','soft'))+card('经营模式'+muted('单商户只显示当前店铺，其他店铺数据会保留。')+switches(['单商户','多商户'],db.mode==='multi'?1:0,'mode')+(db.mode==='multi'?btn('stores','切换或新建店铺','back'):''))+card('本机数据'+muted('仅保存在当前浏览器。清理缓存或更换设备前请导出全部门店，备份包含图片和交易记录。')+btn('export','导出全部门店备份','btn')+back('restore','从备份恢复')+back('csv','导出当前门店流水 CSV'))+back()
+ case 'settings':return heading('门店与备份')+card(input('title','门店名称','输入店名',18)+btn('rename','保存店名','soft'))+card('经营模式'+muted('单商户只显示当前店铺，其他店铺数据会保留。')+switches(['单商户','多商户'],db.mode==='multi'?1:0,'mode')+(db.mode==='multi'?btn('stores','切换或新建店铺','back'):''))+card('本机数据'+muted('仅保存在当前浏览器。清理缓存或更换设备前请导出全部门店，备份包含图片和交易记录。恢复时将核对成交金额和退款明细。')+btn('export','导出全部门店备份','btn')+back('restore','从备份恢复')+back('csv','导出当前门店流水 CSV'))+back()
  case 'checkout':return heading('确认订单')+lines.map(x=>card(row(esc(x.name)+' × '+x.n,'¥'+x.subtotal))).join('')+card(row('门店自提','合计 ¥'+c.total))+heading('模拟支付方式')+switches(methods,method,'method')+muted('仅模拟流程，不会发起真实扣款。')+btn('pay','模拟支付 ¥'+c.total,'btn')+back('shop','返回修改')
  case 'confirm':return card('<div class="center">'+methods[method]+' · 模拟收银台<div class="big">¥'+c.total+'</div>本次操作不会扣款</div>')+btn('paid','模拟成功','btn')+back('fail','模拟失败')+back('cancel','取消支付')
  case 'result':return card('<div class="center">'+esc(form.result)+'<div class="big">¥'+esc(form.total)+'</div>'+esc(form.id)+'</div>')+btn('shop','返回店铺','btn')+back('orders','我的订单')
@@ -373,7 +396,7 @@ function ledger(s,pend){
   head+='<div class="hero">扣除支出后余额（元）<div class="headline">'+(unknown?'成本不全':money(net-spent))+'</div>本机累计模拟数据，非实际净利润</div>'+card(row('退款后销售额','¥'+r.sales)+row('商品成本（含报损）',unknown?'未知':labelMoney(es.reduce((n,e)=>n+(e.refunded?0:e.cost)+(e.damaged||0),0)))+row('贡献利润',unknown?'暂不可算':labelMoney(net))+row('经营支出',labelMoney(spent))+(unknown?muted('历史订单有未填成本，无法准确计算利润。'):'')+back('csv','导出流水 CSV'))+row(heading('经营支出'),btn('expense','＋ 记一笔','mini'))+s.expenses.slice(0,orderLimit).map(x=>card(row(esc(x.label)+' · '+labelMoney(x.cents)+muted(x.day),x.voided?'已作废':btn('void','作废','red',x.id)))).join('')+heading('成交记录 · '+es.length)
  }
  const list=orders?s.orders:isStats?es:pend
- const all=query?list.filter(x=>(x.id+' '+(x.summary||record(x).summary)).toLowerCase().includes(query.toLowerCase())):list
+ const all=query?list.filter(x=>(x.id+' '+(x.summary||x.original||record(x).summary)).toLowerCase().includes(query.trim().toLowerCase())):list
  return head+(list.length?search('搜索单号或商品'):'')+'<div id="records">'+all.slice(0,orderLimit).map(x=>{
   const e=orders?byId.get(x.id):x
   if(!e)return card(row(esc(x.result),'¥'+esc(x.total))+'<p>'+esc(x.summary)+'</p>'+muted((x.method||'')+' · '+x.id))
@@ -412,7 +435,8 @@ function refund(s,id,f){
   check(s.items.every(x=>x.stock==null||x.stock<=99999999),'回补后超出库存上限，请先盘点')
  }
  e.returned=(e.returned||0)+refunded.gross
- ;if(!e.refunds)e.refunds=[];e.refunds.push({at:date(),loss:!!f.loss,cents:refunded.gross,summary:parts.map(x=>x.name+' × '+x.n).join('、')})
+ if(!e.refunds)e.refunds=[]
+ e.refunds.push({at:date(),loss:!!f.loss,cents:refunded.gross,summary:parts.map(x=>x.name+' × '+x.n).join('、')})
  const rest=e.detail.map(x=>({...x,n:x.n-(parts.find(p=>p.id===x.id)?.n||0)})).filter(x=>x.n)
  if(!rest.length)e.refunded=true
  else Object.assign(e,sale(rest,rest,id),{at:e.at,partial:true})
@@ -488,12 +512,12 @@ function tap(act,id){
   check(screen==='confirm'&&c.qty&&s.opened!==false,'订单已处理')
   const o={id:f.id,total:c.total,method:methods[method],result:{paid:'模拟支付成功',fail:'模拟支付失败',cancel:'已取消支付'}[act],summary:c.rows.filter(x=>x.n).map(x=>x.name+' × '+x.n).join('、')}
   tx(()=>{
-   check(shop.orders.length<10000&&!shop.orders.some(x=>x.id===o.id),'订单重复或已达上限')
+   check(shop.entries.length<10000&&shop.orders.length<10000&&!shop.orders.some(x=>x.id===o.id),'订单重复或已达上限')
    if(act==='paid'){
     const e=sale(shop.items,c.rows.filter(x=>x.n),o.id)
     for(const x of e.detail)delete x.picture
     adjustStock(shop,e.detail,-1)
-    shop.entries.unshift({...e,original:o.summary,originalGross:e.gross,method:o.method})
+    shop.entries.unshift({...e,receiptRequired:true,original:o.summary,originalGross:e.gross,method:o.method})
     shop.cart={}
    }
    shop.orders.unshift(o)
@@ -526,12 +550,13 @@ async function invoke(el){
  try{
   const action=()=>{if(!el.isConnected)return
    const focused=document.activeElement===el
+   if(!temporary&&['checkout','pay','paid','reverse','advance','cancelOrder','pick','export','csv'].includes(act)&&!unreadable&&storage.getItem(key)!==raw){syncTabs();return}
    tap(act,id)
    if(focused&&!el.isConnected){
     const next=Array.from(main.querySelectorAll('button')).find(b=>b.dataset.act===act&&b.dataset.id===id&&!b.disabled)
     if(next)next.focus({preventScroll:true})
    }}
-  if(navigator.locks&&/^(paid|cancel|fail|plus|minus|save|saveExpense|advance|reverse|toggle|newstore|rename|business|pick|mode)$/.test(act))await navigator.locks.request(key,action)
+  if(navigator.locks&&/^(paid|cancel|fail|plus|minus|save|saveExpense|advance|reverse|toggle|newstore|rename|business|pick|mode|void|clear|cancelOrder|delete)$/.test(act))await navigator.locks.request(key,action)
   else action()
  }catch(e){fail(e)}
  finally{locked=false}
@@ -555,12 +580,31 @@ window.addEventListener('popstate',()=>{
  armed=false
  go(screen==='refund'?form.from:parents[screen]||'shop')
 })
-window.addEventListener('storage',e=>{
- if(e.key!==key&&e.key!==null)return
- if(['shop','admin','queue','stats','orders'].includes(screen)){
-  try{load();render();tell('其他页面更新了数据，已重新读取')}catch{tell('读取失败，请重新加载')}
- }else tell('其他页面已更新，请重新加载后再操作')
-})
+function syncTabs(){
+ if(temporary||!shop)return
+ try{
+  if(storage.getItem(key)===raw&&!unreadable)return
+  const prior=shop,previous=shop.id,was=screen,mode=db.mode,recovering=unreadable
+  load(true)
+  if(!recovering&&previous===shop.id&&db.mode===mode){
+   // Keep unrelated changes from resetting a form or checkout in this tab.
+   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+   if(was!=='stores'&&same(prior,shop))return
+   if(was==='edit'&&prior.name===shop.name&&(!form.id||same(prior.items.find(p=>p.id===form.id),shop.items.find(p=>p.id===form.id))))return
+   if(was==='expense'&&same(prior.expenses,shop.expenses)&&prior.name===shop.name)return
+   if((was==='checkout'||was==='confirm')&&prior.opened===shop.opened&&prior.name===shop.name&&same(prior.cart,shop.cart)&&same(prior.items,shop.items))return
+  }
+  if(shop.id!==previous||['checkout','confirm','refund','edit','settings','stores','expense'].includes(was)){
+   go('shop')
+   tell(shop.id!==previous?'当前门店已变更，请重新确认店铺':was==='refund'?'账目已更新，请重新选择退款订单':'其他页面已更新，请重新核对商品和金额')
+  }else{render();tell('其他页面更新了记录，已同步')}
+ }catch{
+  unreadable=true
+  main.innerHTML='<div class="wrap notice">检测到本机记录异常，已暂停写入。请先导出可读取的副本。'+btn('export','导出上次正常数据','back')+btn('raw','保留异常原件','back')+btn('reload','重新读取','back')+'</div>'
+ }
+}
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null)syncTabs()})
+window.addEventListener('pageshow',syncTabs)
 $('#restore').onchange=async e=>{
  const file=e.target.files[0];e.target.value=''
  if(!file)return
@@ -570,7 +614,9 @@ $('#restore').onchange=async e=>{
   const imported=valid(JSON.parse(await file.text()))
   check(previousRaw===raw)
   if(!confirm('将替换当前浏览器中的全部门店，导入 '+imported.list.length+' 家。请确认已另存旧备份。'))return
-  tx(()=>db=imported,'shop','备份恢复完成')
+  const apply=()=>{check(previousRaw===raw);tx(()=>db=imported,'shop','备份恢复完成')}
+  if(typeof navigator!=='undefined'&&navigator.locks)await navigator.locks.request(key,apply)
+  else apply()
  }catch{tell('恢复失败，原数据未替换。请检查文件、可用空间或重新加载')}
 }
 $('#photo').onchange=async e=>{
